@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Kaya Koyu · İnteraktif Mimari Villa Turu | Duos Dijital Tasarım Vitrini</title>
+  <meta name="description" content="Klasik web sitelerinin ötesinde: Haritadan sokak seçimi, sinematik kamera uçuşu ve oda içi etkileşimli villa turu deneyimi. Duos Dijital tarafından tasarlanmıştır." />
+  <meta name="theme-color" content="#0d131a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2314181f'/%3E%3Ccircle cx='50' cy='44' r='22' fill='%23D96B30'/%3E%3Ccircle cx='50' cy='44' r='8' fill='%23fff'/%3E%3Cpath d='M50 66v16' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --accent: #D96B30;
+      --accent-hover: #E6783C;
+      --accent-soft: rgba(217, 107, 48, 0.36);
+      --accent-glow: rgba(217, 107, 48, 0.65);
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.78);
+      --text-muted: rgba(255, 255, 255, 0.56);
+      --hud-dark: rgba(18, 21, 26, 0.68);
+      --hud-dark-strong: rgba(14, 17, 22, 0.84);
+      --hud-border: rgba(255, 255, 255, 0.20);
+      --glass-light: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
+      --glass-border: rgba(255, 255, 255, 0.30);
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-flight: cubic-bezier(0.65, 0, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1016;
+      color: var(--text-primary);
+      font-family: 'Geist', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== VIEWPORT & CAMERA STAGE ==================== */
+    .viewport {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0b1016;
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity, filter;
+      transition:
+        opacity 1.05s var(--ease-cinema),
+        transform 1.35s var(--ease-cinema),
+        filter 1.05s var(--ease-cinema);
+      transform: scale(1.08);
+      filter: blur(0px);
+    }
+
+    .scene-layer.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .scene-layer.is-diving-out {
+      opacity: 0;
+      transform: scale(2.15);
+      filter: blur(8px);
+      z-index: 3;
+      transition:
+        opacity 0.92s var(--ease-flight),
+        transform 1.08s var(--ease-flight),
+        filter 0.92s var(--ease-flight);
+    }
+
+    .scene-layer.is-pulling-back {
+      opacity: 0;
+      transform: scale(0.88);
+      filter: blur(6px);
+      z-index: 1;
+    }
+
+    .scene-canvas {
+      position: absolute;
+      inset: -2.5%;
+      width: 105%;
+      height: 105%;
+      will-change: transform;
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scene-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      filter: contrast(1.03) saturate(1.04);
+    }
+
+    /* Subtle edge vignette so white typography & frosted HUD always pass contrast */
+    .scene-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(8, 12, 18, 0.36) 0%, rgba(8, 12, 18, 0.02) 24%, rgba(8, 12, 18, 0.04) 64%, rgba(8, 12, 18, 0.56) 100%),
+        radial-gradient(circle at 16% 86%, rgba(8, 12, 18, 0.44) 0%, transparent 45%);
+      z-index: 3;
+    }
+
+    /* Subtle film grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==================== SPATIAL SVG OVERLAY (SCENE 1 VILLAS) ==================== */
+    .spatial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: auto;
+    }
+
+    .cluster-group {
+      cursor: pointer;
+      transition: opacity 0.35s ease;
+    }
+
+    .cluster-poly {
+      fill: rgba(217, 107, 48, 0.0);
+      stroke: rgba(255, 168, 118, 0.0);
+      stroke-width: 2;
+      transition:
+        fill 0.35s var(--ease-cinema),
+        stroke 0.35s var(--ease-cinema),
+        filter 0.35s var(--ease-cinema);
+    }
+
+    .cluster-group:hover .cluster-poly,
+    .cluster-group.is-selected .cluster-poly {
+      fill: rgba(217, 107, 48, 0.48);
+      stroke: rgba(255, 198, 160, 0.92);
+      filter: url(#terracottaGlow);
+    }
+
+    .cluster-beacon {
+      pointer-events: none;
+      transition: transform 0.35s var(--ease-cinema), opacity 0.35s ease;
+    }
+
+    .beacon-ring {
+      fill: rgba(217, 107, 48, 0.25);
+      stroke: rgba(255, 255, 255, 0.85);
+      stroke-width: 1.5;
+      animation: beaconPulse 2.6s infinite ease-out;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .beacon-dot {
+      fill: #FFFFFF;
+    }
+
+    .cluster-group.is-selected .beacon-dot,
+    .cluster-group:hover .beacon-dot {
+      fill: var(--accent);
+      stroke: #FFFFFF;
+      stroke-width: 2;
+    }
+
+    @keyframes beaconPulse {
+      0% { transform: scale(0.85); opacity: 0.95; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    /* ==================== TOP HUD BAR ==================== */
+    .top-bar {
+      position: fixed;
+      top: 22px;
+      left: 26px;
+      right: 26px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .top-left-slot,
+    .top-center-slot,
+    .top-right-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    /* Persistent Context Pill (House 6 • Kıyı Sokağı) */
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px 10px 14px;
+      border-radius: 999px;
+      background: var(--hud-dark);
+      border: 1px solid var(--hud-border);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .context-pill.is-hidden {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    .context-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .context-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.22;
+    }
+
+    .context-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .context-sub {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Scene Stepper Pills */
+    .scene-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(16, 19, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .step-chip {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.68);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-cinema);
+      white-space: nowrap;
+    }
+
+    .step-chip:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .step-chip.is-active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+
+    /* Control Buttons (Auto Tour, Sound, Duos CTA) */
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(18, 21, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: all 0.3s var(--ease-cinema);
+      text-decoration: none;
+    }
+
+    .hud-btn:hover {
+      background: rgba(28, 32, 40, 0.82);
+      border-color: rgba(255, 255, 255, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn.is-playing {
+      background: rgba(217, 107, 48, 0.24);
+      border-color: rgba(217, 107, 48, 0.72);
+    }
+
+    .hud-btn-accent {
+      background: rgba(217, 107, 48, 0.88);
+      border-color: rgba(255, 200, 170, 0.45);
+      box-shadow: 0 8px 24px rgba(217, 107, 48, 0.32);
+    }
+
+    .hud-btn-accent:hover {
+      background: var(--accent-hover);
+      border-color: rgba(255, 220, 200, 0.65);
+    }
+
+    /* ==================== HERO BOTTOM-LEFT DISPLAY ==================== */
+    .hero-copy {
+      position: fixed;
+      left: 42px;
+      bottom: 42px;
+      z-index: 22;
+      pointer-events: none;
+      transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+    }
+
+    .hero-copy.is-hidden {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-headline {
+      font-size: clamp(2.85rem, 5.6vw, 5.1rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      color: #FFFFFF;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .hero-hint {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.78);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Bottom-left Floor / Area Micro-Label for Scenes 2-5 */
+    .floor-label {
+      position: fixed;
+      left: 38px;
+      bottom: 32px;
+      z-index: 22;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .floor-label.is-hidden {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+
+    .floor-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .back-pill {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(18, 21, 26, 0.62);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: all 0.28s ease;
+    }
+
+    .back-pill:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ==================== FROSTED GLASS STREET SELECTOR CARD (FJORDLUND SIGNATURE) ==================== */
+    .street-card {
+      position: fixed;
+      right: 38px;
+      bottom: 36px;
+      width: 356px;
+      z-index: 25;
+      padding: 24px 24px 22px;
+      border-radius: 24px;
+      background: var(--glass-light);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      transition:
+        opacity 0.55s var(--ease-cinema),
+        transform 0.55s var(--ease-cinema);
+    }
+
+    .street-card.is-hidden {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      pointer-events: none;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 4px;
+    }
+
+    .card-subhead {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    /* Quick Street Tabs inside card (touch & desktop friendly) */
+    .street-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .street-tab {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 18, 24, 0.26);
+      color: rgba(255, 255, 255, 0.84);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .street-tab:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .street-tab.is-active {
+      background: rgba(217, 107, 48, 0.38);
+      border-color: rgba(255, 195, 160, 0.72);
+      color: #FFFFFF;
+    }
+
+    .card-big-number {
+      font-size: 68px;
+      font-weight: 200;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+      margin: 2px 0 8px;
+    }
+
+    .card-availability {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 12px;
+    }
+
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .card-street-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 9px;
+    }
+
+    .dot-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .dot-item {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.30);
+      transition: all 0.3s ease;
+    }
+
+    .dot-item.is-active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .card-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.20);
+      margin-bottom: 13px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .spec-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 3px;
+    }
+
+    .spec-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .card-cta {
+      width: 100%;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #FFFFFF;
+      background: rgba(217, 107, 48, 0.88);
+      border: 1px solid rgba(255, 206, 176, 0.48);
+      box-shadow: 0 10px 26px rgba(217, 107, 48, 0.32);
+      transition: all 0.32s var(--ease-cinema);
+    }
+
+    .card-cta:hover {
+      background: var(--accent-hover);
+      transform: scale(1.02);
+    }
+
+    /* ==================== CENTER BOTTOM PRIMARY WALK CTA (SCENES 2-4) ==================== */
+    .walk-cta-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 34px;
+      transform: translateX(-50%);
+      z-index: 25;
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .walk-cta-wrap.is-hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(18px);
+      pointer-events: none;
+    }
+
+    .walk-cta {
+      border: 1px solid rgba(255, 212, 188, 0.46);
+      background: rgba(217, 107, 48, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), 0 4px 18px rgba(217, 107, 48, 0.38);
+      transition: all 0.32s var(--ease-cinema);
+      white-space: nowrap;
+    }
+
+    .walk-cta:hover {
+      background: var(--accent-hover);
+      transform: scale(1.04);
+    }
+
+    /* ==================== ARCHITECTURAL STEM PINS & CALLOUTS ==================== */
+    .hotspot-anchor {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.32s var(--ease-cinema), opacity 0.4s ease;
+    }
+
+    .hotspot-anchor:hover {
+      transform: translate(-50%, -100%) translateY(-3px);
+    }
+
+    .pin-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--hud-dark-strong);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .callout-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 9px;
+      border-radius: 999px;
+      background: var(--hud-dark-strong);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      white-space: nowrap;
+      transition: background 0.28s ease, border-color 0.28s ease;
+    }
+
+    .hotspot-anchor:hover .callout-pill {
+      background: rgba(26, 30, 38, 0.92);
+      border-color: rgba(255, 255, 255, 0.44);
+    }
+
+    .callout-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stem-line {
+      width: 1.5px;
+      height: 46px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.45) 100%);
+    }
+
+    .stem-line.short {
+      height: 30px;
+    }
+
+    .stem-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.8px solid #FFFFFF;
+      background: rgba(217, 107, 48, 0.35);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==================== DETAIL POPOVER CARD (KITCHEN / FIREPLACE / POOL) ==================== */
+    .detail-popover {
+      position: fixed;
+      left: 38px;
+      bottom: 84px;
+      width: 360px;
+      z-index: 32;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(15, 18, 24, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      transition: opacity 0.35s var(--ease-cinema), transform 0.35s var(--ease-cinema);
+    }
+
+    .detail-popover.is-hidden {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+    }
+
+    .popover-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .popover-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .popover-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.20);
+    }
+
+    .popover-body {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .popover-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .popover-chip {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* ==================== TERRACE SHOWCASE CONVERSION CARD (SCENE 5) ==================== */
+    .terrace-card {
+      position: fixed;
+      right: 38px;
+      bottom: 36px;
+      width: 372px;
+      z-index: 26;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(15, 18, 24, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+    }
+
+    .terrace-card.is-hidden {
+      opacity: 0;
+      transform: translateY(24px);
+      pointer-events: none;
+    }
+
+    /* ==================== DUOS DIJITAL LEAD MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 9, 14, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 28px;
+      padding: 30px;
+      background: linear-gradient(165deg, rgba(24, 28, 36, 0.95) 0%, rgba(13, 16, 22, 0.97) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .modal-desc {
+      margin-top: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .sector-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sector-pill {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .sector-pill.is-selected {
+      background: rgba(217, 107, 48, 0.28);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-wa-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(217, 107, 48, 0.36);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .modal-wa-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .modal-sub-link {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .modal-sub-link:hover {
+      color: #FFFFFF;
+    }
+
+    /* ==================== DEMO CURSOR (FOR AUTO TOUR) ==================== */
+    .demo-cursor {
+      position: fixed;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: rgba(217, 107, 48, 0.55);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      z-index: 55;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1);
+      transition:
+        left 0.85s var(--ease-cinema),
+        top 0.85s var(--ease-cinema),
+        opacity 0.3s ease,
+        transform 0.2s ease;
+    }
+
+    .demo-cursor.is-visible {
+      opacity: 1;
+    }
+
+    .demo-cursor.is-clicking {
+      transform: translate(-50%, -50%) scale(0.72);
+      background: #FFFFFF;
+    }
+
+    /* ==================== RESPONSIVE (MOBILE & TABLET) ==================== */
+    @media (max-width: 1260px) {
+      .top-center-slot {
+        display: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .top-bar {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+      }
+      .context-pill {
+        padding: 7px 13px 7px 10px;
+      }
+      .context-sub {
+        display: none;
+      }
+      .hero-copy {
+        left: 18px;
+        right: 18px;
+        top: 76px;
+        bottom: auto;
+      }
+      .hero-headline {
+        font-size: 2.3rem;
+      }
+      .hero-hint {
+        display: none;
+      }
+      .street-card,
+      .terrace-card {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        width: auto;
+        padding: 16px 18px;
+      }
+      .card-big-number {
+        font-size: 44px;
+        margin: 0 0 4px;
+      }
+      .dot-bar {
+        display: none;
+      }
+      .card-availability {
+        margin-bottom: 8px;
+      }
+      .spec-grid {
+        margin-bottom: 12px;
+      }
+      .floor-label {
+        left: 16px;
+        bottom: 88px;
+      }
+      .walk-cta-wrap {
+        bottom: 22px;
+      }
+      .detail-popover {
+        left: 14px;
+        right: 14px;
+        bottom: 82px;
+        width: auto;
+      }
+      .hud-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .hud-btn span.hide-sm {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+
+    <!-- ==================== SCENE 1: AERIAL PENINSULA MASTERPLAN ==================== -->
+    <section class="scene-layer is-active" id="scene-0" data-scene="0">
+      <div class="scene-canvas" data-parallax="14">
+        <img src="assets/scene_1_aerial.jpg" alt="Kaya Koyu yarımada kuşbakışı görünümü" class="scene-img" />
+        <!-- 3D Spatial Villa Cluster Highlights -->
+        <svg class="spatial-svg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice" aria-label="Sokak ve villa bölgeleri">
+          <defs>
+            <filter id="terracottaGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#D96B30" flood-opacity="0.75" />
+            </filter>
+          </defs>
+
+          <!-- Cluster 1: Kıyı Sokağı (Front Peninsula 4 Waterfront Villas) -->
+          <g class="cluster-group is-selected" data-street="kiyi" tabindex="0" role="button" aria-label="Kıyı Sokağı · 4 müsait villa">
+            <polygon class="cluster-poly" points="532,535 532,500 624,480 658,506 658,566 582,590" />
+            <polygon class="cluster-poly" points="706,492 736,486 804,540 804,598 738,604 706,550" />
+            <polygon class="cluster-poly" points="774,492 806,476 896,520 896,576 844,582 774,536" />
+            <polygon class="cluster-poly" points="850,492 864,470 982,490 982,552 942,558 850,528" />
+            <g class="cluster-beacon" transform="translate(756, 528)">
+              <circle class="beacon-ring" r="16" />
+              <circle class="beacon-dot" r="6" />
+            </g>
+          </g>
+
+          <!-- Cluster 2: Koy Terası (Mid-Shoreline 5 Villas) -->
+          <g class="cluster-group" data-street="teras" tabindex="0" role="button" aria-label="Koy Terası · 5 müsait villa">
+            <polygon class="cluster-poly" points="684,398 740,384 754,412 698,426" />
+            <polygon class="cluster-poly" points="756,410 816,396 828,428 766,438" />
+            <polygon class="cluster-poly" points="798,432 880,416 890,454 808,466" />
+            <polygon class="cluster-poly" points="860,452 960,434 970,472 868,480" />
+            <g class="cluster-beacon" transform="translate(838, 434)">
+              <circle class="beacon-ring" r="16" />
+              <circle class="beacon-dot" r="6" />
+            </g>
+          </g>
+
+          <!-- Cluster 3: Çamlık Yolu (Upper Cove & Forest 3 Villas) -->
+          <g class="cluster-group" data-street="camlik" tabindex="0" role="button" aria-label="Çamlık Yolu · 3 müsait villa">
+            <polygon class="cluster-poly" points="256,356 364,358 370,398 282,402" />
+            <polygon class="cluster-poly" points="436,358 498,348 508,378 448,386" />
+            <polygon class="cluster-poly" points="512,374 630,368 638,404 522,408" />
+            <g class="cluster-beacon" transform="translate(476, 368)">
+              <circle class="beacon-ring" r="16" />
+              <circle class="beacon-dot" r="6" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="scene-vignette"></div>
+    </section>
+
+    <!-- ==================== SCENE 2: STREET LEVEL WALKTHROUGH ==================== -->
+    <section class="scene-layer" id="scene-1" data-scene="1">
+      <div class="scene-canvas" data-parallax="12">
+        <img src="assets/scene_2_street.jpg" alt="Kıyı Sokağı taş yol ve villalar" class="scene-img" />
+
+        <!-- Numbered Roof Stem Pin 2 -->
+        <div class="hotspot-anchor" style="left: 31.2%; top: 38.2%;" data-goto="2" title="Villa 2 · Kıyı Sokağı">
+          <div class="pin-circle">2</div>
+          <div class="stem-line short"></div>
+          <div class="stem-ring"></div>
+        </div>
+
+        <!-- Numbered Roof Stem Pin 4 -->
+        <div class="hotspot-anchor" style="left: 63.0%; top: 41.6%;" data-goto="2" title="Villa 4 · Kıyı Sokağı">
+          <div class="pin-circle">4</div>
+          <div class="stem-line short"></div>
+          <div class="stem-ring"></div>
+        </div>
+
+        <!-- Featured Villa 6 Stem Callout -->
+        <div class="hotspot-anchor" style="left: 78.4%; top: 31.5%;" data-goto="2">
+          <div class="callout-pill">
+            <span class="callout-icon">6</span>
+            <span>Villa 6 · Özel Teklif</span>
+          </div>
+          <div class="stem-line"></div>
+          <div class="stem-ring"></div>
+        </div>
+      </div>
+      <div class="scene-vignette"></div>
+    </section>
+
+    <!-- ==================== SCENE 3: OPEN PIVOT DOOR THRESHOLD ==================== -->
+    <section class="scene-layer" id="scene-2" data-scene="2">
+      <div class="scene-canvas" data-parallax="10">
+        <img src="assets/scene_3_threshold.jpg" alt="Villa 6 açık ahşap pivot giriş kapısı" class="scene-img" />
+
+        <!-- Doorway Invitation Callout -->
+        <div class="hotspot-anchor" style="left: 50.4%; top: 53.5%;" data-goto="3">
+          <div class="callout-pill">
+            <span class="callout-icon">↑</span>
+            <span>Salona adım at</span>
+          </div>
+          <div class="stem-line short"></div>
+          <div class="stem-ring"></div>
+        </div>
+      </div>
+      <div class="scene-vignette"></div>
+    </section>
+
+    <!-- ==================== SCENE 4: SUNLIT INTERIOR GREAT ROOM & KITCHEN ==================== -->
+    <section class="scene-layer" id="scene-3" data-scene="3">
+      <div class="scene-canvas" id="interiorCanvas" data-parallax="12">
+        <img src="assets/scene_4_interior.jpg" alt="Villa 6 panoramik salon ve mermer ada mutfak" class="scene-img" />
+
+        <!-- Hotspot 1: View the kitchen (Exact match to FJORDLUND interior callout) -->
+        <div class="hotspot-anchor" style="left: 21.5%; top: 58.2%;" data-detail="mutfak">
+          <div class="callout-pill">
+            <span class="callout-icon">↑</span>
+            <span>Mutfağı incele</span>
+          </div>
+          <div class="stem-line"></div>
+          <div class="stem-ring"></div>
+        </div>
+
+        <!-- Hotspot 2: Step out to infinity terrace -->
+        <div class="hotspot-anchor" style="left: 51.4%; top: 53.8%;" data-goto="4">
+          <div class="callout-pill">
+            <span class="callout-icon">↗</span>
+            <span>Sonsuzluk terasına çık</span>
+          </div>
+          <div class="stem-line short"></div>
+          <div class="stem-ring"></div>
+        </div>
+
+        <!-- Hotspot 3: Living lounge detail -->
+        <div class="hotspot-anchor" style="left: 74.5%; top: 72.5%;" data-detail="somine">
+          <div class="callout-pill">
+            <span class="callout-icon">✦</span>
+            <span>Yüksek tavan ve taş şömine</span>
+          </div>
+          <div class="stem-line short"></div>
+          <div class="stem-ring"></div>
+        </div>
+      </div>
+      <div class="scene-vignette"></div>
+    </section>
+
+    <!-- ==================== SCENE 5: INFINITY POOL & SUNKEN FIREPIT TERRACE ==================== -->
+    <section class="scene-layer" id="scene-4" data-scene="4">
+      <div class="scene-canvas" id="terraceCanvas" data-parallax="12">
+        <img src="assets/scene_5_terrace.jpg" alt="Villa 6 sonsuzluk havuzu ve ateş çukuru terası" class="scene-img" />
+
+        <!-- Pool Hotspot -->
+        <div class="hotspot-anchor" style="left: 50.8%; top: 64.2%;" data-detail="havuz">
+          <div class="callout-pill">
+            <span class="callout-icon">✦</span>
+            <span>14m ısıtmalı sonsuzluk havuzu</span>
+          </div>
+          <div class="stem-line short"></div>
+          <div class="stem-ring"></div>
+        </div>
+
+        <!-- Sunbed Deck Hotspot (clear of right-side Duos conversion card) -->
+        <div class="hotspot-anchor" style="left: 22.5%; top: 70.5%;" data-detail="ates">
+          <div class="callout-pill">
+            <span class="callout-icon">↑</span>
+            <span>Tik güneşlenme terası ve ateş locası</span>
+          </div>
+          <div class="stem-line short"></div>
+          <div class="stem-ring"></div>
+        </div>
+      </div>
+      <div class="scene-vignette"></div>
+    </section>
+
+    <!-- ==================== PERSISTENT TOP HUD ==================== -->
+    <header class="top-bar">
+      <div class="top-left-slot">
+        <!-- Context Pill (visible on Scenes 2-5) -->
+        <div class="context-pill is-hidden" id="contextPill">
+          <span class="context-dot"></span>
+          <div class="context-text">
+            <span class="context-title" id="contextTitle">Villa 6 · Kıyı Sokağı</span>
+            <span class="context-sub" id="contextSub">5+1 · 550 m² · Özel Teklif</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="top-center-slot" aria-label="Tur adımları">
+        <div class="scene-stepper">
+          <button class="step-chip is-active" data-step="0">01 Yarımada</button>
+          <button class="step-chip" data-step="1">02 Sokak</button>
+          <button class="step-chip" data-step="2">03 Giriş</button>
+          <button class="step-chip" data-step="3">04 Salon</button>
+          <button class="step-chip" data-step="4">05 Teras</button>
+        </div>
+      </nav>
+
+      <div class="top-right-slot">
+        <button class="hud-btn" id="autoTourBtn" type="button" title="Sinematik otomatik turu başlat">
+          <span id="autoTourIcon">▶</span>
+          <span class="hide-sm" id="autoTourLabel">Otomatik Tur</span>
+        </button>
+        <button class="hud-btn" id="soundBtn" type="button" title="Atmosfer sesini aç/kapat">
+          <span id="soundIcon">♪</span>
+          <span class="hide-sm" id="soundLabel">Atmosfer</span>
+        </button>
+        <button class="hud-btn hud-btn-accent" id="openLeadModalBtn" type="button">
+          <span>Böyle Bir Site Yaptırın</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== HERO COPY (SCENE 1 BOTTOM-LEFT) ==================== -->
+    <div class="hero-copy" id="heroCopy">
+      <div class="eyebrow">KAYA KOYU · GÖCEK YARIMADASI</div>
+      <h1 class="hero-headline">Konumunu seç</h1>
+      <p class="hero-hint">Yarımadadaki villaların üzerine gelin veya sağdaki karttan sokağa uçun.</p>
+    </div>
+
+    <!-- ==================== FLOOR INDICATOR (SCENES 2-5 BOTTOM-LEFT) ==================== -->
+    <div class="floor-label is-hidden" id="floorLabel">
+      <button class="back-pill" id="prevSceneBtn" type="button">← Geri dön</button>
+      <span class="floor-text" id="floorText">VİLLA 6 · ZEMİN KAT</span>
+    </div>
+
+    <!-- ==================== FROSTED GLASS STREET SELECTOR CARD (SCENE 1 BOTTOM-RIGHT) ==================== -->
+    <aside class="street-card" id="streetCard" aria-label="Sokak seçici">
+      <div class="card-top-meta">
+        <span id="cardCode">KIYI SOKAĞI</span>
+        <span>Kaya Koyu</span>
+      </div>
+      <div class="card-subhead">Sokağını seç</div>
+
+      <div class="street-tabs" role="tablist">
+        <button class="street-tab is-active" data-select-street="kiyi" type="button">Kıyı Sokağı</button>
+        <button class="street-tab" data-select-street="teras" type="button">Koy Terası</button>
+        <button class="street-tab" data-select-street="camlik" type="button">Çamlık Yolu</button>
+      </div>
+
+      <div class="card-big-number" id="cardCount">04</div>
+      <div class="card-availability">
+        <span class="avail-dot"></span>
+        <span>bu sokakta müsait villa</span>
+      </div>
+
+      <div class="card-street-title" id="cardStreetTitle">Kıyı Sokağı Sahili</div>
+      <div class="dot-bar" id="dotBar">
+        <span class="dot-item is-active"></span>
+        <span class="dot-item"></span>
+        <span class="dot-item"></span>
+        <span class="dot-item"></span>
+        <span class="dot-item"></span>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <div class="spec-grid">
+        <div>
+          <div class="spec-label">ODA TİPİ</div>
+          <div class="spec-val" id="specBeds">5+1</div>
+        </div>
+        <div>
+          <div class="spec-label">MANZARA</div>
+          <div class="spec-val" id="specView">Koy · Zirve</div>
+        </div>
+        <div>
+          <div class="spec-label">FİYAT</div>
+          <div class="spec-val" id="specPrice">Özel Teklif</div>
+        </div>
+      </div>
+
+      <button class="card-cta" id="flyDownBtn" type="button">
+        <span id="flyDownLabel">Kıyı Sokağına doğru uç</span>
+        <span>→</span>
+      </button>
+    </aside>
+
+    <!-- ==================== BOTTOM-CENTER WALK CTA (SCENES 2-4) ==================== -->
+    <div class="walk-cta-wrap is-hidden" id="walkCtaWrap">
+      <button class="walk-cta" id="walkCtaBtn" type="button">
+        <span id="walkCtaLabel">Villa 6'ya yürü</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <!-- ==================== ARCHITECTURAL MATERIAL POPOVER ==================== -->
+    <div class="detail-popover is-hidden" id="detailPopover" role="dialog" aria-label="Mimari detay">
+      <div class="popover-head">
+        <div>
+          <div class="popover-tag" id="popTag">MİMARİ DETAY</div>
+          <div class="popover-title" id="popTitle">Pietra Grey Mermer Ada Mutfak</div>
+        </div>
+        <button class="close-btn" id="closePopoverBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <p class="popover-body" id="popBody">
+        Yekpare doğal damarlı mermer ada, el işçiliği meşe dolaplar ve koy manzarasına açılan geniş hazırlık alanı.
+      </p>
+      <div class="popover-chips" id="popChips"></div>
+    </div>
+
+    <!-- ==================== SCENE 5 TERRACE CONVERSION CARD ==================== -->
+    <aside class="terrace-card is-hidden" id="terraceCard">
+      <div class="card-top-meta">
+        <span>DUOS DİJİTAL</span>
+        <span>ÖZEL WEB DENEYİMİ</span>
+      </div>
+      <div class="card-subhead">Projenizi müşterinize böyle gezdirin</div>
+      <div class="card-big-number">48s</div>
+      <div class="card-availability">
+        <span class="avail-dot"></span>
+        <span>içinde markanıza özel ücretsiz canlı ön izleme</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="spec-grid">
+        <div>
+          <div class="spec-label">SEKTÖRLER</div>
+          <div class="spec-val">Villa · Otel</div>
+        </div>
+        <div>
+          <div class="spec-label">DENEYİM</div>
+          <div class="spec-val">İnteraktif Tur</div>
+        </div>
+        <div>
+          <div class="spec-label">RİSK</div>
+          <div class="spec-val">Ön Ödemesiz</div>
+        </div>
+      </div>
+      <button class="card-cta" id="terraceOfferBtn" type="button">
+        <span>Projem İçin Örnek Taslak İste</span>
+        <span>→</span>
+      </button>
+    </aside>
+
+    <!-- ==================== DUOS DIJITAL CONVERSION MODAL ==================== -->
+    <div class="modal-backdrop is-hidden" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <div class="popover-head">
+          <div>
+            <div class="modal-eyebrow">DUOS DİJİTAL · TASARIM STÜDYOSU</div>
+            <h2 class="modal-title" id="modalTitle">Tesisiniz veya projeniz için canlı örnek hazırlayalım</h2>
+          </div>
+          <button class="close-btn" id="closeLeadModalBtn" type="button" aria-label="Pencereyi kapat">✕</button>
+        </div>
+        <p class="modal-desc">
+          Klasik katalog siteler yerine müşterinizi projenin içinde gezdiren interaktif web deneyimi kuruyoruz. Beğenmezseniz hiçbir ücret ödemezsiniz.
+        </p>
+
+        <div class="sector-pills" id="sectorPills">
+          <button class="sector-pill is-selected" type="button" data-sector="Villa / Konut Projesi">Villa / Konut Projesi</button>
+          <button class="sector-pill" type="button" data-sector="Butik Otel / Bungalov">Butik Otel / Bungalov</button>
+          <button class="sector-pill" type="button" data-sector="İnşaat / Mimarlık">İnşaat / Mimarlık</button>
+          <button class="sector-pill" type="button" data-sector="Diğer Marka">Diğer Marka</button>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="leadName" class="form-input" placeholder="Adınız veya Marka / Proje Adı" />
+        </div>
+        <div class="form-group">
+          <textarea id="leadNote" class="form-textarea" placeholder="Kısaca projenizden bahsedin (isteğe bağlı)..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button class="modal-wa-btn" id="sendWhatsappBtn" type="button">
+            <span>WhatsApp'tan Ücretsiz Ön İzleme İste</span>
+            <span>→</span>
+          </button>
+          <a href="https://duosdijital.com" target="_blank" rel="noopener" class="modal-sub-link">
+            duosdijital.com · 0535 225 10 28
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo Cursor for Auto-Tour -->
+    <div class="demo-cursor" id="demoCursor" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STREETS = {
+        kiyi: {
+          code: 'KIYI SOKAĞI',
+          count: '04',
+          title: 'Kıyı Sokağı Sahili',
+          dotIndex: 0,
+          beds: '5+1',
+          view: 'Koy · Zirve',
+          price: 'Özel Teklif',
+          cta: 'Kıyı Sokağına doğru uç',
+          origin: '56% 69%'
+        },
+        teras: {
+          code: 'KOY TERASI',
+          count: '05',
+          title: 'Koy Terası Yamaçları',
+          dotIndex: 2,
+          beds: '4+1',
+          view: 'Panoramik Koy',
+          price: 'Özel Teklif',
+          cta: 'Koy Terasına doğru uç',
+          origin: '61% 56%'
+        },
+        camlik: {
+          code: 'ÇAMLIK YOLU',
+          count: '03',
+          title: 'Çamlık Koyu Evleri',
+          dotIndex: 4,
+          beds: '6+1',
+          view: 'Orman · Koy',
+          price: 'Özel Teklif',
+          cta: 'Çamlık Yoluna doğru uç',
+          origin: '36% 48%'
+        }
+      };
+
+      const SCENE_META = [
+        {
+          floor: '',
+          walkLabel: '',
+          nextScene: 1,
+          zoomOrigin: '56% 69%'
+        },
+        {
+          contextTitle: 'Kıyı Sokağı · Kaya Koyu',
+          contextSub: '4 müstakil villa · Özel sahil hattı',
+          floor: 'KIYI SOKAĞI · SAHİL HATTI',
+          walkLabel: "Villa 6'ya yürü",
+          nextScene: 2,
+          zoomOrigin: '76% 48%'
+        },
+        {
+          contextTitle: 'Villa 6 · Kıyı Sokağı',
+          contextSub: '5+1 · 550 m² · Özel Teklif',
+          floor: 'VİLLA 6 · GİRİŞ EŞİĞİ',
+          walkLabel: 'İçeri adım at',
+          nextScene: 3,
+          zoomOrigin: '50.4% 50%'
+        },
+        {
+          contextTitle: 'Villa 6 · Kıyı Sokağı',
+          contextSub: '5+1 · 550 m² · Özel Teklif',
+          floor: 'VİLLA 6 · ZEMİN KAT SALON',
+          walkLabel: 'Sonsuzluk terasına çık',
+          nextScene: 4,
+          zoomOrigin: '51.4% 52%'
+        },
+        {
+          contextTitle: 'Villa 6 · Panoramik Teras',
+          contextSub: 'Isıtmalı havuz · Özel koy manzarası',
+          floor: 'VİLLA 6 · DIŞ TERAS VE HAVUZ',
+          walkLabel: '',
+          nextScene: 0,
+          zoomOrigin: '50% 55%'
+        }
+      ];
+
+      const DETAILS = {
+        mutfak: {
+          tag: 'ZEMİN KAT · MUTFAK',
+          title: 'Pietra Grey Mermer Ada ve Meşe Mutfak',
+          body: 'Yekpare doğal damarlı mermer ada tezgah, el işçiliği doğal meşe dolap kapakları ve doğrudan koy manzarasına bakan açık hazırlık alanı.',
+          chips: ['Pietra Grey Mermer', 'Doğal Meşe Kaplama', 'Gaggenau Ankastre'],
+          zoomOrigin: '21% 58%',
+          canvasId: 'interiorCanvas'
+        },
+        somine: {
+          tag: 'ZEMİN KAT · YAŞAM ALANI',
+          title: 'El İşçiliği Doğal Kaya Şömine Duvarı',
+          body: 'Çift kat yüksekliğinde tavan altında yer alan kuru taş örgülü odunlu şömine ve keten dokulu geniş dinlenme alanı.',
+          chips: ['6.4m Tavan Yüksekliği', 'Doğal Kayrak Taşı', 'Yerden Isıtma'],
+          zoomOrigin: '84% 62%',
+          canvasId: 'interiorCanvas'
+        },
+        havuz: {
+          tag: 'DIŞ MEKAN · TERAS',
+          title: '14 Metre Isıtmalı Sonsuzluk Havuzu',
+          body: 'Koyu bazalt taş kaplamalı, dört mevsim ısıtmalı sonsuzluk havuzu su çizgisinde doğrudan koy ve dağ silüetiyle birleşir.',
+          chips: ['14m Uzunluk', '4 Mevsim Isıtmalı', 'Tuzlu Su Sistemi'],
+          zoomOrigin: '51% 64%',
+          canvasId: 'terraceCanvas'
+        },
+        ates: {
+          tag: 'DIŞ MEKAN · AKŞAM LOCASI',
+          title: 'Batık Taş Loca ve Korteks Ateş Çukuru',
+          body: 'Rüzgardan korunaklı doğal taş oturma locası, akşam saatlerinde koy manzarasına karşı açık hava buluşma alanı sunar.',
+          chips: ['Korteks Çelik Ateş Çukuru', 'Su Geçirmez Keten Minder', 'Gizli LED Aydınlatma'],
+          zoomOrigin: '80% 73%',
+          canvasId: 'terraceCanvas'
+        }
+      };
+
+      let currentScene = 0;
+      let selectedStreet = 'kiyi';
+      let isTransitioning = false;
+      let autoTourTimer = null;
+      let autoTourActive = false;
+      let selectedSector = 'Villa / Konut Projesi';
+
+      // Procedural WebAudio Ambient Sound + Subtle Whoosh
+      let audioCtx = null;
+      let ambientGain = null;
+      let soundOn = false;
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioCtx = new AudioContext();
+
+        ambientGain = audioCtx.createGain();
+        ambientGain.gain.value = 0.0;
+        ambientGain.connect(audioCtx.destination);
+
+        // Warm serene fifth chord pad (Nordic architectural mood)
+        [146.83, 220.0, 293.66].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+          osc.type = idx === 2 ? 'triangle' : 'sine';
+          osc.frequency.value = freq;
+          oscGain.gain.value = idx === 2 ? 0.015 : 0.03;
+          osc.connect(oscGain);
+          oscGain.connect(ambientGain);
+          osc.start();
+        });
+      }
+
+      function playTransitionWhoosh() {
+        if (!soundOn || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(72, now + 0.55);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.045, now + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.58);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      }
+
+      function toggleSound() {
+        initAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        soundOn = !soundOn;
+        const now = audioCtx.currentTime;
+        ambientGain.gain.cancelScheduledValues(now);
+        ambientGain.gain.linearRampToValueAtTime(soundOn ? 0.45 : 0.0, now + 0.5);
+        document.getElementById('soundBtn').classList.toggle('is-playing', soundOn);
+        document.getElementById('soundLabel').textContent = soundOn ? 'Ses Açık' : 'Atmosfer';
+      }
+
+      // DOM References
+      const scenes = Array.from(document.querySelectorAll('.scene-layer'));
+      const stepChips = Array.from(document.querySelectorAll('.step-chip'));
+      const clusterGroups = Array.from(document.querySelectorAll('.cluster-group'));
+      const streetTabs = Array.from(document.querySelectorAll('.street-tab'));
+      const dots = Array.from(document.querySelectorAll('#dotBar .dot-item'));
+
+      const heroCopy = document.getElementById('heroCopy');
+      const streetCard = document.getElementById('streetCard');
+      const contextPill = document.getElementById('contextPill');
+      const contextTitle = document.getElementById('contextTitle');
+      const contextSub = document.getElementById('contextSub');
+      const floorLabel = document.getElementById('floorLabel');
+      const floorText = document.getElementById('floorText');
+      const walkCtaWrap = document.getElementById('walkCtaWrap');
+      const walkCtaLabel = document.getElementById('walkCtaLabel');
+      const terraceCard = document.getElementById('terraceCard');
+      const detailPopover = document.getElementById('detailPopover');
+      const demoCursor = document.getElementById('demoCursor');
+
+      function animateCount(targetStr) {
+        const el = document.getElementById('cardCount');
+        const currentVal = parseInt(el.textContent, 10) || 0;
+        const targetVal = parseInt(targetStr, 10);
+        if (currentVal === targetVal) return;
+        const start = performance.now();
+        const dur = 320;
+        function tick(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const v = Math.round(currentVal + (targetVal - currentVal) * p);
+          el.textContent = String(v).padStart(2, '0');
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function selectStreet(key) {
+        const data = STREETS[key];
+        if (!data) return;
+        selectedStreet = key;
+        SCENE_META[0].zoomOrigin = data.origin;
+
+        clusterGroups.forEach(g => {
+          g.classList.toggle('is-selected', g.dataset.street === key);
+        });
+        streetTabs.forEach(t => {
+          t.classList.toggle('is-active', t.dataset.selectStreet === key);
+        });
+        dots.forEach((d, idx) => {
+          d.classList.toggle('is-active', idx === data.dotIndex);
+        });
+
+        document.getElementById('cardCode').textContent = data.code;
+        animateCount(data.count);
+        document.getElementById('cardStreetTitle').textContent = data.title;
+        document.getElementById('specBeds').textContent = data.beds;
+        document.getElementById('specView').textContent = data.view;
+        document.getElementById('specPrice').textContent = data.price;
+        document.getElementById('flyDownLabel').textContent = data.cta;
+      }
+
+      function closeDetailPopover() {
+        detailPopover.classList.add('is-hidden');
+        ['interiorCanvas', 'terraceCanvas'].forEach(id => {
+          const c = document.getElementById(id);
+          if (c) c.style.transform = 'translate3d(0,0,0) scale(1)';
+        });
+      }
+
+      function openDetailPopover(detailKey) {
+        const info = DETAILS[detailKey];
+        if (!info) return;
+        document.getElementById('popTag').textContent = info.tag;
+        document.getElementById('popTitle').textContent = info.title;
+        document.getElementById('popBody').textContent = info.body;
+        const chipsWrap = document.getElementById('popChips');
+        chipsWrap.innerHTML = info.chips.map(c => `<span class="popover-chip">${c}</span>`).join('');
+        detailPopover.classList.remove('is-hidden');
+
+        const canvas = document.getElementById(info.canvasId);
+        if (canvas) {
+          canvas.style.transformOrigin = info.zoomOrigin;
+          canvas.style.transform = 'scale(1.24)';
+        }
+        playTransitionWhoosh();
+      }
+
+      function updateHudForScene(index) {
+        const meta = SCENE_META[index];
+
+        stepChips.forEach((chip, i) => {
+          chip.classList.toggle('is-active', i === index);
+        });
+
+        heroCopy.classList.toggle('is-hidden', index !== 0);
+        streetCard.classList.toggle('is-hidden', index !== 0);
+        contextPill.classList.toggle('is-hidden', index === 0);
+        floorLabel.classList.toggle('is-hidden', index === 0);
+        terraceCard.classList.toggle('is-hidden', index !== 4);
+
+        if (index > 0) {
+          contextTitle.textContent = index === 1
+            ? `${STREETS[selectedStreet].title} · Kaya Koyu`
+            : meta.contextTitle;
+          contextSub.textContent = meta.contextSub;
+          floorText.textContent = meta.floor;
+        }
+
+        if (meta.walkLabel) {
+          walkCtaLabel.textContent = meta.walkLabel;
+          walkCtaWrap.classList.remove('is-hidden');
+        } else {
+          walkCtaWrap.classList.add('is-hidden');
+        }
+      }
+
+      function goToScene(targetIndex) {
+        if (targetIndex === currentScene || isTransitioning) return;
+        if (targetIndex < 0 || targetIndex >= scenes.length) return;
+
+        isTransitioning = true;
+        closeDetailPopover();
+        playTransitionWhoosh();
+
+        const outgoing = scenes[currentScene];
+        const incoming = scenes[targetIndex];
+        const forward = targetIndex > currentScene;
+
+        const origin = forward
+          ? (SCENE_META[currentScene].zoomOrigin || '50% 50%')
+          : (SCENE_META[targetIndex].zoomOrigin || '50% 50%');
+
+        outgoing.style.transformOrigin = origin;
+        incoming.style.transformOrigin = origin;
+
+        if (forward) {
+          outgoing.classList.remove('is-active');
+          outgoing.classList.add('is-diving-out');
+          incoming.classList.remove('is-pulling-back', 'is-diving-out');
+          incoming.classList.add('is-active');
+        } else {
+          outgoing.classList.remove('is-active');
+          outgoing.classList.add('is-pulling-back');
+          incoming.classList.remove('is-diving-out', 'is-pulling-back');
+          incoming.classList.add('is-active');
+        }
+
+        currentScene = targetIndex;
+        updateHudForScene(currentScene);
+
+        setTimeout(() => {
+          outgoing.classList.remove('is-diving-out', 'is-pulling-back');
+          isTransitioning = false;
+        }, 980);
+      }
+
+      // Events: Street Clusters & Tabs
+      clusterGroups.forEach(group => {
+        const key = group.dataset.street;
+        group.addEventListener('mouseenter', () => selectStreet(key));
+        group.addEventListener('click', () => {
+          selectStreet(key);
+          goToScene(1);
+        });
+        group.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectStreet(key);
+            goToScene(1);
+          }
+        });
+      });
+
+      streetTabs.forEach(tab => {
+        tab.addEventListener('click', () => selectStreet(tab.dataset.selectStreet));
+      });
+
+      document.getElementById('flyDownBtn').addEventListener('click', () => goToScene(1));
+      document.getElementById('walkCtaBtn').addEventListener('click', () => {
+        const next = SCENE_META[currentScene].nextScene;
+        goToScene(next);
+      });
+      document.getElementById('prevSceneBtn').addEventListener('click', () => {
+        goToScene(Math.max(0, currentScene - 1));
+      });
+
+      stepChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          stopAutoTour();
+          goToScene(parseInt(chip.dataset.step, 10));
+        });
+      });
+
+      // Hotspots
+      document.querySelectorAll('[data-goto]').forEach(el => {
+        el.addEventListener('click', () => {
+          stopAutoTour();
+          goToScene(parseInt(el.dataset.goto, 10));
+        });
+      });
+
+      document.querySelectorAll('[data-detail]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          stopAutoTour();
+          openDetailPopover(el.dataset.detail);
+        });
+      });
+
+      document.getElementById('closePopoverBtn').addEventListener('click', closeDetailPopover);
+
+      // Subtle Mouse Depth Parallax on Active Scene
+      window.addEventListener('mousemove', e => {
+        if (autoTourActive || !detailPopover.classList.contains('is-hidden')) return;
+        const activeLayer = scenes[currentScene];
+        if (!activeLayer) return;
+        const canvas = activeLayer.querySelector('.scene-canvas');
+        if (!canvas) return;
+        const strength = parseFloat(canvas.dataset.parallax || '10');
+        const nx = (e.clientX / window.innerWidth - 0.5) * -strength;
+        const ny = (e.clientY / window.innerHeight - 0.5) * -strength;
+        canvas.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
+      });
+
+      // Gentle Mouse Wheel & Keyboard Navigation
+      let wheelCooldown = 0;
+      window.addEventListener('wheel', e => {
+        if (!document.getElementById('leadModal').classList.contains('is-hidden')) return;
+        const now = Date.now();
+        if (now - wheelCooldown < 1150) return;
+        if (Math.abs(e.deltaY) < 32) return;
+        wheelCooldown = now;
+        stopAutoTour();
+        if (e.deltaY > 0 && currentScene < scenes.length - 1) {
+          goToScene(currentScene + 1);
+        } else if (e.deltaY < 0 && currentScene > 0) {
+          goToScene(currentScene - 1);
+        }
+      }, { passive: true });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeDetailPopover();
+          document.getElementById('leadModal').classList.add('is-hidden');
+          stopAutoTour();
+        } else if (document.getElementById('leadModal').classList.contains('is-hidden')) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            stopAutoTour();
+            if (currentScene < scenes.length - 1) goToScene(currentScene + 1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            stopAutoTour();
+            if (currentScene > 0) goToScene(currentScene - 1);
+          }
+        }
+      });
+
+      // Choreographed Auto-Cinema Tour
+      function moveCursorTo(xPct, yPct, clickAfter) {
+        demoCursor.style.left = xPct + '%';
+        demoCursor.style.top = yPct + '%';
+        if (clickAfter) {
+          setTimeout(() => {
+            demoCursor.classList.add('is-clicking');
+            setTimeout(() => demoCursor.classList.remove('is-clicking'), 240);
+          }, 760);
+        }
+      }
+
+      function stopAutoTour() {
+        if (!autoTourActive) return;
+        autoTourActive = false;
+        clearTimeout(autoTourTimer);
+        demoCursor.classList.remove('is-visible', 'is-clicking');
+        document.getElementById('autoTourBtn').classList.remove('is-playing');
+        document.getElementById('autoTourIcon').textContent = '▶';
+        document.getElementById('autoTourLabel').textContent = 'Otomatik Tur';
+      }
+
+      function startAutoTour() {
+        autoTourActive = true;
+        document.getElementById('autoTourBtn').classList.add('is-playing');
+        document.getElementById('autoTourIcon').textContent = '■';
+        document.getElementById('autoTourLabel').textContent = 'Turu Durdur';
+        demoCursor.classList.add('is-visible');
+
+        const steps = [
+          { delay: 100, fn: () => { if (currentScene !== 0) goToScene(0); moveCursorTo(35, 48, false); selectStreet('camlik'); } },
+          { delay: 1600, fn: () => { moveCursorTo(55, 68, false); selectStreet('kiyi'); } },
+          { delay: 1650, fn: () => { moveCursorTo(86, 89, true); setTimeout(() => goToScene(1), 820); } },
+          { delay: 2700, fn: () => { moveCursorTo(78, 28, false); } },
+          { delay: 1350, fn: () => { moveCursorTo(50, 92, true); setTimeout(() => goToScene(2), 820); } },
+          { delay: 2500, fn: () => { moveCursorTo(50.4, 51, true); setTimeout(() => goToScene(3), 820); } },
+          { delay: 2600, fn: () => { moveCursorTo(21.5, 52, true); setTimeout(() => openDetailPopover('mutfak'), 820); } },
+          { delay: 2900, fn: () => { closeDetailPopover(); moveCursorTo(51.4, 51, true); setTimeout(() => goToScene(4), 820); } },
+          { delay: 3400, fn: () => { stopAutoTour(); } }
+        ];
+
+        let idx = 0;
+        function nextStep() {
+          if (!autoTourActive || idx >= steps.length) return;
+          const s = steps[idx++];
+          autoTourTimer = setTimeout(() => {
+            if (!autoTourActive) return;
+            s.fn();
+            nextStep();
+          }, s.delay);
+        }
+        nextStep();
+      }
+
+      document.getElementById('autoTourBtn').addEventListener('click', () => {
+        if (autoTourActive) stopAutoTour();
+        else startAutoTour();
+      });
+
+      document.getElementById('soundBtn').addEventListener('click', toggleSound);
+
+      // Lead Modal Logic
+      const leadModal = document.getElementById('leadModal');
+      function openLeadModal() {
+        stopAutoTour();
+        leadModal.classList.remove('is-hidden');
+      }
+      document.getElementById('openLeadModalBtn').addEventListener('click', openLeadModal);
+      document.getElementById('terraceOfferBtn').addEventListener('click', openLeadModal);
+      document.getElementById('closeLeadModalBtn').addEventListener('click', () => {
+        leadModal.classList.add('is-hidden');
+      });
+      leadModal.addEventListener('click', e => {
+        if (e.target === leadModal) leadModal.classList.add('is-hidden');
+      });
+
+      document.querySelectorAll('.sector-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sector-pill').forEach(b => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          selectedSector = btn.dataset.sector;
+        });
+      });
+
+      document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+        const name = (document.getElementById('leadName').value || '').trim();
+        const note = (document.getElementById('leadNote').value || '').trim();
+        let msg = `Merhaba Doğukan Bey, interaktif Villa Turu web sitesi vitrinini inceledim. (${selectedSector})`;
+        if (name) msg += `\nMarka/İsim: ${name}`;
+        if (note) msg += `\nNot: ${note}`;
+        msg += `\nProjemiz için ücretsiz örnek ön izleme konuşmak istiyorum.`;
+        window.open(`https://wa.me/905352251028?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+
+      // URL param ?autotour=1 support for effortless previews
+      if (new URLSearchParams(window.location.search).get('autotour') === '1') {
+        setTimeout(startAutoTour, 700);
+      }
+    })();
+  </script>
+</body>
+</html>
