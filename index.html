@@ -3,483 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duos Dijital | 7/24 Yapay Zeka Rezervasyon Asistanı ve Modern Web Siteleri</title>
-  <meta name="description" content="Duos Dijital: Otel, villa, bungalov ve işletmeler için gece gündüz saniyesinde yanıt veren yapay zeka asistanı, modern web siteleri ve otomasyonlar. Ücretsiz demo için hemen yazın." />
-  <meta name="theme-color" content="#06060c" />
-  <meta property="og:title" content="Duos Dijital | Gece gelen müşteriyi kaçırmayın" />
-  <meta property="og:description" content="WhatsApp ve Instagram'dan gelen soruları 7/24 saniyesinde yanıtlayan yapay zeka asistanı + modern web sitesi." />
+  <title>Duos Dijital | Meta reklam, içerik ve otomasyon</title>
+  <meta name="description" content="Duos Dijital, işletmelere Meta reklam yönetimi, içerik ve sosyal medya, otomasyon ve web sitesi hizmeti verir. Ücretsiz 60 dakikalık ön görüşmeyle başlıyoruz." />
+  <meta name="theme-color" content="#F4F6F3" />
+  <link rel="canonical" href="https://duosdijital.com/" />
+  <meta property="og:title" content="Duos Dijital | İşletmenizi dijitalde büyütüyoruz" />
+  <meta property="og:description" content="Meta reklam, içerik, sosyal medya ve otomasyon. Ücretsiz 60 dakikalık ön görüşme." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://duosdijital.com/" />
+  <meta property="og:image" content="https://duosdijital.com/og.jpg" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c5cff'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='28' fill='url(%23g)'/%3E%3Cpath d='M37 26h17a27 27 0 0 1 0 54H37V26zm11 11v32h6a16 16 0 0 0 0-32h-6z' fill='%23d2faff' fill-opacity='.6'/%3E%3Cpath d='M19 20h17a27 27 0 0 1 0 54H19V20zm11 11v32h6a16 16 0 0 0 0-32h-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E5A46'/%3E%3Ccircle cx='26' cy='32' r='11' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='40' cy='32' r='11' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='5'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Duos Dijital",
+    "url": "https://duosdijital.com/",
+    "description": "İşletmeler için Meta reklam yönetimi, içerik ve video üretimi, sosyal medya yönetimi, otomasyon ve web sitesi.",
+    "telephone": "+905352251028",
+    "email": "duosdijitaldestek@gmail.com",
+    "areaServed": "TR",
+    "sameAs": ["https://www.instagram.com/duosdijital/", "https://www.tiktok.com/@duos.dijital", "https://www.linkedin.com/in/duosdijital"]
+  }
+  </script>
+  <!-- Meta piksel: kimlik numarası gelince buraya eklenecek. -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <!-- Arka plan katmanları -->
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="skip" href="#ana">İçeriğe geç</a>
 
-  <!-- ÜST MENÜ -->
   <header class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M37 26h17a27 27 0 0 1 0 54H37V26zm11 11v32h6a16 16 0 0 0 0-32h-6z" fill="#d2faff" fill-opacity=".6"/><path d="M19 20h17a27 27 0 0 1 0 54H19V20zm11 11v32h6a16 16 0 0 0 0-32h-6z" fill="#fff"/></svg></span> Duos<span class="grad">Dijital</span></a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#demo">Canlı Demo</a>
-        <a href="#hesap">Kaybınızı Hesaplayın</a>
+    <div class="wrap nav-in">
+      <a href="#" class="brand" aria-label="Duos Dijital ana sayfa">
+        <svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="28" cy="12" r="9" /></svg>
+        Duos Dijital
+      </a>
+      <nav class="menu" id="menu" aria-label="Ana menü">
         <a href="#hizmetler">Hizmetler</a>
-        <a href="#surec">Süreç</a>
-        <a href="#paketler">Paketler</a>
-        <a href="#sss">SSS</a>
-        <a href="#iletisim" class="btn btn-sm btn-primary magnetic">Ücretsiz Demo İste</a>
+        <a href="#surec">Nasıl çalışıyoruz</a>
+        <a href="#hesap">Ciro hesabı</a>
+        <a href="#paketler">Çalışma şekli</a>
+        <a href="#sss">Sorular</a>
+        <a href="#iletisim">İletişim</a>
       </nav>
-      <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç"><span></span><span></span></button>
+      <a href="#" class="btn btn-main btn-sm nav-cta" data-wa="Merhaba, işletmem için ücretsiz ön görüşme istiyorum.">Ücretsiz görüşme</a>
+      <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
 
-  <!-- GİRİŞ -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <span class="badge reveal"><span class="dot"></span> Bu ay yalnızca 5 yeni tesise kurulum yapıyoruz</span>
-        <h1 class="reveal" data-delay="1">
-          <span class="line">Gece 01:45'te gelen</span>
-          <span class="line">müşteriyi <span class="rotator" id="rotator"><span class="grad">3 saniyede</span></span></span>
-          <span class="line">rezervasyona çeviriyoruz.</span>
-        </h1>
-        <p class="lead reveal" data-delay="2">Otel, villa, bungalov ve yerel işletmeler için WhatsApp ve Instagram'da <b>7/24 yanıt veren yapay zeka asistanı</b> + komisyonsuz <b>modern web sitesi</b>. Siz uyurken satış devam eder.</p>
-        <div class="hero-cta reveal" data-delay="3">
-          <a href="https://wa.me/905352251028?text=Merhaba%2C%20tesisime%20%C3%B6zel%20%C3%BCcretsiz%20demo%20g%C3%B6rmek%20istiyorum." target="_blank" rel="noopener" class="btn btn-primary btn-lg magnetic wa-link">
-            <svg viewBox="0 0 24 24" class="ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
-            WhatsApp'tan Ücretsiz Demo İste
-          </a>
-          <a href="#demo" class="btn btn-ghost btn-lg"><span class="play-dot">▶</span> 1 Dakikalık Videoyu İzle</a>
+  <main id="ana">
+    <!-- GİRİŞ -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <h1 class="fade">İşletmenizi dijitalde büyütüyoruz.</h1>
+          <p class="lead fade">Meta reklamları, içerik üretimi ve otomasyonla daha çok kişiye ulaşmanıza ve gelen müşteriyi kaçırmamanıza yardım ediyoruz. İşe ücretsiz bir görüşmeyle, önce sizin rakamlarınıza bakarak başlıyoruz.</p>
+          <div class="hero-act fade">
+            <a href="#" class="btn btn-main" data-wa="Merhaba, işletmem için ücretsiz 60 dakikalık ön görüşme istiyorum.">Ücretsiz görüşme ayarla</a>
+            <a href="#hizmetler" class="btn btn-line">Hizmetleri incele</a>
+          </div>
+          <ul class="facts fade">
+            <li>60 dakikalık ücretsiz ön görüşme</li>
+            <li>Yazılı yol haritası</li>
+            <li>Tüm hesaplar sizin adınıza</li>
+          </ul>
         </div>
-        <ul class="hero-points reveal" data-delay="4">
-          <li><i>✓</i> Ücretsiz ön görüşme</li>
-          <li><i>✓</i> 48 saatte kurulum</li>
-          <li><i>✓</i> Beğenmezseniz ödemezsiniz</li>
+
+        <figure class="report fade" aria-label="Örnek aylık rapor">
+          <div class="rep-top">
+            <span>Aylık rapor</span>
+            <em>Örnek</em>
+          </div>
+          <div class="kpis">
+            <div><small>Müşteri adayı</small><b data-count="184">0</b><span class="up">+%38</span></div>
+            <div><small>Aday başı maliyet</small><b data-count="42" data-suffix=" TL">0</b><span class="up">−%21</span></div>
+            <div><small>Satış</small><b data-count="27">0</b><span class="up">+%17</span></div>
+          </div>
+          <svg class="chart" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="35" x2="400" y2="35" /><line x1="0" y1="70" x2="400" y2="70" /><line x1="0" y1="105" x2="400" y2="105" />
+            <path class="area" d="M0 118 L57 112 L114 115 L171 96 L228 88 L285 70 L342 58 L400 38 L400 140 L0 140Z" />
+            <path class="ln" d="M0 118 L57 112 L114 115 L171 96 L228 88 L285 70 L342 58 L400 38" />
+          </svg>
+          <div class="months"><span>Oca</span><span>Şub</span><span>Mar</span><span>Nis</span><span>May</span><span>Haz</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- HİZMETLER -->
+    <section id="hizmetler" class="sec">
+      <div class="wrap">
+        <div class="head rv">
+          <h2>Hizmetlerimiz</h2>
+          <p>İhtiyacınıza göre birini ya da birkaçını birlikte kullanabilirsiniz. Hangisinin size uygun olduğunu ön görüşmede birlikte belirliyoruz.</p>
+        </div>
+        <div class="svc">
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+            <h3>Meta reklam yönetimi</h3>
+            <p>Instagram ve Facebook reklamlarınızı kurar, her hafta ölçer ve iyileştiririz.</p>
+            <ul>
+              <li>Reklam hesabı ve piksel kurulumu</li>
+              <li>Hedef kitle ve kampanya planı</li>
+              <li>Haftalık reklam görseli testi</li>
+              <li>Müşteri adayı ve satış takibi</li>
+            </ul>
+          </article>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+            <h3>İçerik ve sosyal medya</h3>
+            <p>Markanızı anlatan, düzenli ve ölçülen içerik üretir, hesaplarınızı yönetiriz.</p>
+            <ul>
+              <li>Reels metni ve video kurgusu</li>
+              <li>Reklam görseli ve tasarım</li>
+              <li>Aylık içerik planı</li>
+              <li>Hesap yönetimi ve paylaşım</li>
+            </ul>
+          </article>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9"/><path d="M17 3v4h-4M7 21v-4h4"/></svg></div>
+            <h3>Otomasyon ve web</h3>
+            <p>Tekrar eden işleri otomatikleştirir, gelen müşteriyi hızlıca yakalarız.</p>
+            <ul>
+              <li>Yorum yapana otomatik mesaj akışı</li>
+              <li>WhatsApp ve Instagram asistanı</li>
+              <li>Yeni müşteri adayı anında bildirimi</li>
+              <li>Hızlı, mobil uyumlu web sitesi</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SÜREÇ -->
+    <section id="surec" class="sec sec-tint">
+      <div class="wrap">
+        <div class="head rv">
+          <h2>Nasıl çalışıyoruz</h2>
+          <p>Hazır paket yerine önce işinizi anlıyor, sonra size uygun planı birlikte uyguluyoruz.</p>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="rv"><span class="no">1</span><h3>Ön görüşme</h3><p>60 dakikada müşterinizin nereden geldiğine, reklamlarınıza ve satış sürecinize bakıyoruz.</p></li>
+          <li class="rv"><span class="no">2</span><h3>Yazılı plan</h3><p>Neyi, hangi sırayla yapacağımızı ve her adımı hangi rakamla ölçeceğimizi yazıyoruz.</p></li>
+          <li class="rv"><span class="no">3</span><h3>Kurulum</h3><p>Reklam, içerik ve otomasyonu kuruyoruz. Metin, kurgu ve reklam bizde.</p></li>
+          <li class="rv"><span class="no">4</span><h3>Haftalık takip</h3><p>Her hafta sonuçlara bakıyor, işe yarayanı büyütüyor, yaramayanı değiştiriyoruz.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ÖN GÖRÜŞME -->
+    <section class="sec">
+      <div class="wrap meet rv">
+        <div>
+          <h2>Ücretsiz ön görüşmede neler var?</h2>
+          <p class="muted">Görüşmenin sonunda elinizde yazılı bir yol haritası olur. İsterseniz kendiniz uygularsınız, isterseniz birlikte devam ederiz.</p>
+          <a href="#" class="btn btn-main" data-wa="Merhaba, 60 dakikalık ücretsiz ön görüşme için gün ayarlamak istiyorum.">Görüşme için gün seç</a>
+        </div>
+        <ul class="checks">
+          <li><b>Müşteri akışı.</b> Müşteriler nereden geliyor, kaçı satın alıyor, bir müşteri size kaça mal oluyor.</li>
+          <li><b>Reklam ve içerik.</b> Hangi kanal çalışıyor, hangisi bütçe harcıyor ama sonuç getirmiyor.</li>
+          <li><b>Fiyat ve teklif.</b> Teklifiniz müşterinin gözünde ne kadar net ve değerli.</li>
+          <li><b>Yol haritası.</b> Öncelik sırasıyla yapılacaklar ve her birinin nasıl ölçüleceği.</li>
         </ul>
       </div>
+    </section>
 
-      <!-- Canlı telefon demosu -->
-      <div class="hero-visual reveal" data-delay="2">
-        <div class="phone tilt" id="heroPhone">
-          <div class="phone-notch"></div>
-          <div class="phone-head">
-            <div class="ph-avatar">7/24</div>
-            <div>
-              <b>Tesis Rezervasyon Asistanı</b>
-              <small id="phoneStatus">çevrimiçi</small>
-            </div>
-            <span class="ph-speed">⚡ 2.4 sn</span>
+    <!-- CİRO HESABI -->
+    <section id="hesap" class="sec sec-tint">
+      <div class="wrap">
+        <div class="calc rv">
+          <div class="calc-l">
+            <h2>Ciro dört sayıdan oluşur</h2>
+            <p class="muted">Müşteri adayı, dönüşüm oranı, tekrar alım ve ortalama sepet. Dördünü birden biraz iyileştirmek ciroyu katlar. Kendi rakamlarınızı deneyin.</p>
+            <label class="rng"><span>Aylık müşteri adayı <b id="o1">120</b></span><input type="range" id="i1" min="10" max="1000" step="10" value="120" /></label>
+            <label class="rng"><span>Dönüşüm oranı <b id="o2">%8</b></span><input type="range" id="i2" min="1" max="50" step="1" value="8" /></label>
+            <label class="rng"><span>Bir müşteri kaç kez alıyor <b id="o3">1,5</b></span><input type="range" id="i3" min="1" max="6" step="0.5" value="1.5" /></label>
+            <label class="rng"><span>Ortalama sepet <b id="o4">5.000 TL</b></span><input type="range" id="i4" min="250" max="100000" step="250" value="5000" /></label>
+            <label class="rng"><span>Her birinde iyileşme <b id="o5">%20</b></span><input type="range" id="i5" min="5" max="50" step="5" value="20" /></label>
           </div>
-          <div class="phone-body" id="chatBody"></div>
-        </div>
-        <div class="float-card fc-1">
-          <span class="fc-icon">🔔</span>
-          <div><b>Yeni rezervasyon</b><small>+16.500 TL · 01:47</small></div>
-        </div>
-        <div class="float-card fc-2">
-          <span class="fc-icon">🌙</span>
-          <div><b>Siz uyurken</b><small>12 soru yanıtlandı</small></div>
-        </div>
-        <div class="float-card fc-3">
-          <span class="fc-icon">⚡</span>
-          <div><b>3 sn</b><small>ortalama yanıt</small></div>
-        </div>
-      </div>
-    </div>
-    <a href="#demo" class="scroll-hint" aria-label="Aşağı kaydır"><span></span></a>
-  </section>
-
-  <!-- KAYAN ŞERİT -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>7/24 Rezervasyon Asistanı</span><b>•</b><span>Modern Web Sitesi</span><b>•</b><span>WhatsApp &amp; Instagram Botu</span><b>•</b><span>Komisyonsuz Rezervasyon</span><b>•</b><span>E-posta Otomasyonu</span><b>•</b><span>SEO &amp; Google Görünürlüğü</span><b>•</b>
-      <span>7/24 Rezervasyon Asistanı</span><b>•</b><span>Modern Web Sitesi</span><b>•</b><span>WhatsApp &amp; Instagram Botu</span><b>•</b><span>Komisyonsuz Rezervasyon</span><b>•</b><span>E-posta Otomasyonu</span><b>•</b><span>SEO &amp; Google Görünürlüğü</span><b>•</b>
-    </div>
-  </div>
-
-  <!-- SORUN -->
-  <section class="section problem">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Gerçek Sorun</span>
-        <h2>Müşteriniz <span class="strike">beklemez</span>. Rakibinize yazar.</h2>
-        <p>Misafirlerin büyük kısmı ilk yanıt veren tesise rezervasyon yapar. Sabah dönüş yaptığınızda çoğu zaman çok geçtir.</p>
-      </div>
-      <div class="timeline-compare">
-        <div class="tc-col bad reveal">
-          <div class="tc-head"><span class="tc-dot red"></span> Klasik düzen</div>
-          <div class="tc-row"><time>01:15</time><p>“Hafta sonu jakuzili bungalov müsait mi?”</p></div>
-          <div class="tc-row"><time>01:38</time><p>“Kimse yok mu? Başka yere bakacağım.”</p></div>
-          <div class="tc-row"><time>09:15</time><p>“Günaydın, mesajınızı yeni gördük…”</p></div>
-          <div class="tc-row lost"><time>09:16</time><p>“Başka tesisten ayırttık, teşekkürler.”</p></div>
-          <div class="tc-result red">− 22.000 TL kaçtı</div>
-        </div>
-        <div class="tc-vs reveal">VS</div>
-        <div class="tc-col good reveal">
-          <div class="tc-head"><span class="tc-dot green"></span> Duos Dijital asistanıyla</div>
-          <div class="tc-row"><time>01:45</time><p>“14-17 Kasım, 2 kişi, fiyat nedir?”</p></div>
-          <div class="tc-row bot"><time>01:45</time><p>Müsait 2 seçenek + net fiyat (2.4 sn)</p></div>
-          <div class="tc-row bot"><time>01:46</time><p>Oda fotoğrafları otomatik gönderildi</p></div>
-          <div class="tc-row won"><time>01:47</time><p>Ön rezervasyon alındı, size bildirildi</p></div>
-          <div class="tc-result green">+ 16.500 TL kazanıldı</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CANLI DEMO & TANITIM VİDEOLARI -->
-  <section id="demo" class="section section-alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Tanıtım &amp; Canlı Örnek Videolar</span>
-        <h2>Sistemimizi <span class="grad">1 dakikada</span> kendi gözünüzle görün</h2>
-        <p>Hem tüm işletmeler için genel tanıtım videomuzu hem de otel ve villalar için canlı rezervasyon örneğimizi izleyin.</p>
-      </div>
-
-      <div class="video-tabs reveal" role="tablist" aria-label="Video seçimi">
-        <button type="button" class="vtab active" data-video-tab="genel" role="tab" aria-selected="true">
-          <span class="vtab-ico">🎬</span> Genel Tanıtım <small>Tüm İşletmeler</small>
-        </button>
-        <button type="button" class="vtab" data-video-tab="otel" role="tab" aria-selected="false">
-          <span class="vtab-ico">🏨</span> Otel &amp; Villa Örneği <small>Rezervasyon Asistanı</small>
-        </button>
-      </div>
-
-      <!-- TAB 1: GENEL TANITIM -->
-      <div class="demo-grid video-panel active" id="vpanel-genel">
-        <div class="video-wrap reveal">
-          <div class="video-frame">
-            <video class="site-video" id="genelVideo" src="duos_dijital_genel_tanitim.mp4" poster="genel_tanitim_kapak.jpg" controls playsinline preload="metadata"></video>
-            <button class="video-play" data-play-for="genelVideo" aria-label="Genel tanıtım videosunu oynat"><span>▶</span></button>
-          </div>
-          <div class="video-ring"></div>
-        </div>
-        <div class="demo-features">
-          <div class="feature reveal">
-            <div class="f-ico">🤖</div>
-            <div><h3>Her sektör için 7/24 yapay zeka asistanı</h3><p>Klinik, güzellik merkezi, emlak, e-ticaret, otel ve yerel işletmelerde WhatsApp, Instagram ve web sorularına 3 saniyede yanıt verir.</p></div>
-          </div>
-          <div class="feature reveal">
-            <div class="f-ico">🌐</div>
-            <div><h3>Modern web sitesi ve akıllı otomasyon</h3><p>Hızlı, mobil uyumlu web siteleri; otomatik e-posta, form, müşteri takibi ve randevu akışları tek çatı altında kurulur.</p></div>
-          </div>
-          <div class="feature reveal">
-            <div class="f-ico">🚀</div>
-            <div><h3>48 saatte kurulum, ücretsiz demo güvencesi</h3><p>Önce işletmenize özel demoyu görürsünüz. Beğenmezseniz hiçbir ücret ödemezsiniz.</p></div>
-          </div>
-          <a href="https://wa.me/905352251028?text=Merhaba%2C%20genel%20tan%C4%B1t%C4%B1m%20videonuzu%20izledim.%20%C4%B0%C5%9Fletmeme%20%C3%B6zel%20%C3%BCcretsiz%20demo%20istiyorum." target="_blank" rel="noopener" class="btn btn-primary magnetic reveal">İşletmeme Özel Ücretsiz Demo İstiyorum →</a>
-        </div>
-      </div>
-
-      <!-- TAB 2: OTEL & VİLLA ÖRNEĞİ -->
-      <div class="demo-grid video-panel" id="vpanel-otel">
-        <div class="video-wrap reveal">
-          <div class="video-frame">
-            <video class="site-video" id="demoVideo" src="rezervasyon_asistani_demo.mp4" poster="video_kapak.jpg" controls playsinline preload="metadata"></video>
-            <button class="video-play" data-play-for="demoVideo" aria-label="Otel rezervasyon videosunu oynat"><span>▶</span></button>
-          </div>
-          <div class="video-ring"></div>
-        </div>
-        <div class="demo-features">
-          <div class="feature reveal">
-            <div class="f-ico">⚡</div>
-            <div><h3>Gece 01:45'te saniyesinde fiyat</h3><p>Tarihe ve kişi sayısına göre müsait odaları güncel fiyatıyla anında listeler. Misafir bekletilmez.</p></div>
-          </div>
-          <div class="feature reveal">
-            <div class="f-ico">📸</div>
-            <div><h3>Otomatik oda ve tesis fotoğrafı</h3><p>Şömine, jakuzi, kahvaltı sorulduğunda tesisinizin gerçek görsellerini sohbet içinde paylaşır.</p></div>
-          </div>
-          <div class="feature reveal">
-            <div class="f-ico">🔔</div>
-            <div><h3>Hazır müşteri telefonunuza düşer</h3><p>Ciddi misafirin bilgilerini alır, ön rezervasyonu hazırlayıp size bildirir. Tek bir kurtarılan müşteri maliyeti çıkarır.</p></div>
-          </div>
-          <a href="https://wa.me/905352251028?text=Merhaba%2C%20otel%20rezervasyon%20videonuzu%20izledim.%20Tesisime%20%C3%B6zel%20%C3%BCcretsiz%20demo%20istiyorum." target="_blank" rel="noopener" class="btn btn-primary magnetic reveal">Tesisime Özel Ücretsiz Demo İstiyorum →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KAYIP HESAPLAYICI -->
-  <section id="hesap" class="section">
-    <div class="container">
-      <div class="calc reveal">
-        <div class="calc-left">
-          <span class="eyebrow">30 Saniyelik Hesap</span>
-          <h2>Geç yanıt size ayda <span class="grad">ne kadara</span> mal oluyor?</h2>
-          <p>Kaydırıcıları kendi tesisinize göre ayarlayın. Sonuç sizi şaşırtabilir.</p>
-          <label class="range">
-            <span>Ayda geç yanıt yüzünden kaçan müşteri <b id="lostOut">4</b></span>
-            <input type="range" id="lostIn" min="1" max="30" value="4" />
-          </label>
-          <label class="range">
-            <span>Ortalama rezervasyon tutarı <b id="priceOut">15.000 TL</b></span>
-            <input type="range" id="priceIn" min="1000" max="60000" step="500" value="15000" />
-          </label>
-        </div>
-        <div class="calc-right">
-          <small>Aylık tahmini kayıp</small>
-          <div class="calc-big" id="calcMonth">60.000 TL</div>
-          <div class="calc-year">Yıllık: <b id="calcYear">720.000 TL</b></div>
-          <div class="calc-note">Asistan bu müşterilerin yalnızca <b>1 tanesini</b> kurtarsa bile kendini ilk ay amorti eder.</div>
-          <a href="#" id="calcWa" target="_blank" rel="noopener" class="btn btn-primary btn-block magnetic">Bu kaybı durdurmak istiyorum →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HİZMETLER -->
-  <section id="hizmetler" class="section section-alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Hizmetler</span>
-        <h2>İşinizi büyüten <span class="grad">dijital ekip</span>, tek adreste</h2>
-        <p>Yapay zekayı doğru araçlarla birleştirip size zaman ve müşteri kazandıran sistemler kuruyoruz.</p>
-      </div>
-      <div class="bento">
-        <article class="b-card b-wide spot reveal">
-          <div class="b-ico">🤖</div>
-          <h3>7/24 Yapay Zeka Rezervasyon Asistanı</h3>
-          <p>WhatsApp ve Instagram'dan gelen tarih, fiyat, müsaitlik ve fotoğraf sorularını saniyesinde, sizin üslubunuzla yanıtlar. Ciddi müşteriyi size aktarır.</p>
-          <div class="chips"><span>WhatsApp</span><span>Instagram DM</span><span>Web sohbet</span><span>Size özel eğitim</span></div>
-        </article>
-        <article class="b-card spot reveal">
-          <div class="b-ico">🌐</div>
-          <h3>Modern Web Sitesi</h3>
-          <p>Hızlı, mobil uyumlu, Google'da bulunabilir. Komisyonsuz rezervasyon için tasarlanır.</p>
-        </article>
-        <article class="b-card spot reveal">
-          <div class="b-ico">⚙️</div>
-          <h3>İş Otomasyonu</h3>
-          <p>E-posta, tablo, form, bildirim. Tekrar eden işler kendiliğinden akar.</p>
-        </article>
-        <article class="b-card spot reveal">
-          <div class="b-ico">📈</div>
-          <h3>SEO &amp; Görünürlük</h3>
-          <p>Google'da ve yapay zeka aramalarında öne çıkmanız için düzenleme.</p>
-        </article>
-        <article class="b-card spot reveal">
-          <div class="b-ico">📱</div>
-          <h3>Sosyal Medya Otomasyonu</h3>
-          <p>Planlı paylaşım, otomatik yorum yanıtı, hızlı içerik üretimi.</p>
-        </article>
-        <article class="b-card b-cta spot reveal">
-          <div class="b-ico">✨</div>
-          <h3>Aklınızda başka bir fikir mi var?</h3>
-          <p>Anlatın, birlikte en kolay ve en uygun çözümü bulalım.</p>
-          <a href="#iletisim" class="btn btn-sm btn-primary">Fikrimi Anlatayım →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SÜREÇ -->
-  <section id="surec" class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Süreç</span>
-        <h2>4 adımda, <span class="grad">48 saatte</span> yayında</h2>
-        <p>Karmaşık değil. Her adımda ne olduğunu bilirsiniz.</p>
-      </div>
-      <div class="steps" id="steps">
-        <div class="steps-line"><span id="stepsFill"></span></div>
-        <div class="step reveal"><span class="step-no">01</span><h3>Tanışma</h3><p>15 dakikalık ücretsiz görüşmede tesisinizi ve ihtiyacınızı dinliyoruz.</p></div>
-        <div class="step reveal"><span class="step-no">02</span><h3>Ücretsiz Demo</h3><p>Tesisinize özel asistanın canlı örneğini hazırlayıp size deneyimletiyoruz.</p></div>
-        <div class="step reveal"><span class="step-no">03</span><h3>Kurulum</h3><p>Beğenirseniz WhatsApp, Instagram ve sitenize entegre ediyoruz.</p></div>
-        <div class="step reveal"><span class="step-no">04</span><h3>Destek</h3><p>Yayına alıyor, kullanımı anlatıyor ve yanınızda kalıyoruz.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEDEN BİZ -->
-  <section id="neden" class="section section-alt">
-    <div class="container">
-      <div class="stats reveal">
-        <div class="stat"><b data-count="48" data-suffix=" sa">0</b><span>içinde kurulum</span></div>
-        <div class="stat"><b data-count="3" data-suffix=" sn">0</b><span>ortalama yanıt süresi</span></div>
-        <div class="stat"><b data-count="24" data-suffix="/7">0</b><span>kesintisiz çalışma</span></div>
-        <div class="stat"><b data-count="0" data-prefix="%">0</b><span>acenta komisyonu</span></div>
-      </div>
-
-      <div class="section-head reveal" style="margin-top:90px">
-        <span class="eyebrow">Neden Biz</span>
-        <h2>Gönül rahatlığıyla çalışın</h2>
-        <p>Size söz verdiklerimizi yazılı olarak da veriyoruz.</p>
-      </div>
-      <div class="trust">
-        <div class="trust-item spot reveal"><div class="ti-icon">🛡️</div><div><h3>Beğenmezseniz ödemezsiniz</h3><p>Ön demoyu beğenmezseniz hiçbir ücret ödemezsiniz.</p></div></div>
-        <div class="trust-item spot reveal"><div class="ti-icon">📄</div><div><h3>Yazılı anlaşma</h3><p>Kapsam, fiyat ve tarih iş başlamadan netleşir.</p></div></div>
-        <div class="trust-item spot reveal"><div class="ti-icon">🔑</div><div><h3>Her şey sizin</h3><p>Site, alan adı ve tüm hesaplar sizin adınıza açılır.</p></div></div>
-        <div class="trust-item spot reveal"><div class="ti-icon">🧭</div><div><h3>Anlaşılır dil</h3><p>Teknik terimlerle boğmuyoruz, her şeyi sade anlatıyoruz.</p></div></div>
-        <div class="trust-item spot reveal"><div class="ti-icon">🎓</div><div><h3>Güncel bilgi</h3><p>Bilgisayar programcılığı eğitimi ve en yeni yapay zeka araçları.</p></div></div>
-        <div class="trust-item spot reveal"><div class="ti-icon">🤝</div><div><h3>Doğrudan iletişim</h3><p>Aracı yok. İşinizi yapan kişiyle doğrudan konuşursunuz.</p></div></div>
-      </div>
-
-      <div class="founder reveal">
-        <div class="avatar">DŞ</div>
-        <div>
-          <p class="quote">“Amacımız, otel, villa ve yerel işletmelerin de büyük zincirler kadar güçlü yapay zeka asistanlarına ve modern web sitelerine uygun fiyatla sahip olması. Her projeye kendi işimiz gibi bakıyoruz.”</p>
-          <p class="who"><b>Doğukan Şahin</b> · Duos Dijital Kurucusu, Yapay Zeka ve Otomasyon Uzmanı</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAKETLER -->
-  <section id="paketler" class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Paketler</span>
-        <h2>İhtiyacınıza uygun paket</h2>
-        <p>Fiyatlar projeye göre netleşir. Görüşmede size özel, şeffaf teklif veriyoruz.</p>
-      </div>
-      <div class="pricing">
-        <div class="price spot reveal">
-          <h3>Başlangıç</h3>
-          <p class="price-desc">Hızlıca internette yer almak isteyenler için.</p>
-          <ul><li>Tek sayfalık modern site</li><li>Mobil uyum</li><li>WhatsApp ve iletişim butonu</li><li>15 gün destek</li></ul>
-          <a href="#iletisim" class="btn btn-ghost btn-block" data-paket="Başlangıç">Teklif Al</a>
-        </div>
-        <div class="price featured spot reveal">
-          <span class="tag">⭐ En Çok Tercih Edilen</span>
-          <h3>Tesis Pro</h3>
-          <p class="price-desc">Otel, villa ve bungalovlar için tam satış sistemi.</p>
-          <ul><li>Modern rezervasyon web sitesi</li><li>7/24 yapay zeka rezervasyon asistanı</li><li>WhatsApp + Instagram entegrasyonu</li><li>Otomatik fotoğraf paylaşımı</li><li>Google haritalar ve temel SEO</li><li>30 gün destek</li></ul>
-          <a href="#iletisim" class="btn btn-primary btn-block magnetic" data-paket="Tesis Pro">Ücretsiz Demo İste</a>
-        </div>
-        <div class="price spot reveal">
-          <h3>Otomasyon</h3>
-          <p class="price-desc">Zaman kazanmak isteyen işletmeler için.</p>
-          <ul><li>İş akışı analizi</li><li>Size özel otomasyon</li><li>WhatsApp veya e-posta asistanı</li><li>Kullanım eğitimi</li><li>30 gün destek</li></ul>
-          <a href="#iletisim" class="btn btn-ghost btn-block" data-paket="Otomasyon">Teklif Al</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SSS -->
-  <section id="sss" class="section section-alt">
-    <div class="container narrow">
-      <div class="section-head reveal">
-        <span class="eyebrow">SSS</span>
-        <h2>Sık sorulan sorular</h2>
-      </div>
-      <div class="faq">
-        <details class="reveal"><summary>Asistan misafirlere yanlış bilgi verir mi?</summary><div class="faq-a"><p>Hayır. Asistan yalnızca sizin verdiğiniz fiyat, müsaitlik ve tesis kurallarıyla konuşur. Emin olmadığı bir soruda misafiri nazikçe size yönlendirir.</p></div></details>
-        <details class="reveal"><summary>Kurulum ne kadar sürer?</summary><div class="faq-a"><p>Asistan ve tek sayfalık siteler genelde 48 saat ile 4 gün arasında hazır olur. Kapsamlı işlerde süreyi teklifle birlikte yazılı veriyoruz.</p></div></details>
-        <details class="reveal"><summary>Teknik bilgim yok, yönetebilir miyim?</summary><div class="faq-a"><p>Kesinlikle. Teslimde sade bir anlatım yapıyoruz. İsterseniz fiyat ve içerik güncellemelerini de biz üstleniyoruz.</p></div></details>
-        <details class="reveal"><summary>Ödeme nasıl oluyor?</summary><div class="faq-a"><p>Önce ücretsiz demoyu görürsünüz. Beğenirseniz yarısı başlangıçta, kalanı teslimde alınır.</p></div></details>
-        <details class="reveal"><summary>Alan adı ve hesaplar kimin adına olur?</summary><div class="faq-a"><p>Her zaman sizin adınıza. Proje bittiğinde tüm erişim bilgileri size teslim edilir.</p></div></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- SON ÇAĞRI -->
-  <section class="section final-cta-sec">
-    <div class="container">
-      <div class="final-cta reveal">
-        <div class="fc-glow"></div>
-        <h2>Bu gece de bir müşteri yazacak.<br /><span class="grad">Ona kim cevap verecek?</span></h2>
-        <p>Tesisinize özel ücretsiz demoyu 24 saat içinde hazırlayalım. Beğenmezseniz hiçbir ücret yok.</p>
-        <div class="hero-cta center">
-          <a href="https://wa.me/905352251028?text=Merhaba%2C%20tesisime%20%C3%B6zel%20%C3%BCcretsiz%20demo%20istiyorum." target="_blank" rel="noopener" class="btn btn-primary btn-lg magnetic">WhatsApp'tan Hemen Yaz →</a>
-          <a href="tel:+905352251028" class="btn btn-ghost btn-lg">📞 0535 225 10 28</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- İLETİŞİM -->
-  <section id="iletisim" class="section">
-    <div class="container">
-      <div class="contact reveal">
-        <div class="contact-info">
-          <span class="eyebrow">İletişim</span>
-          <h2>Projenizi konuşalım</h2>
-          <p>Formu doldurun ya da doğrudan yazın. Genellikle birkaç saat içinde, en geç 24 saatte dönüş yapıyoruz.</p>
-          <div class="contact-list">
-            <a href="https://wa.me/905352251028" target="_blank" rel="noopener" class="c-item"><span>💬</span><div><small>WhatsApp</small><b>0535 225 10 28</b></div></a>
-            <a href="tel:+905352251028" class="c-item"><span>📞</span><div><small>Telefon</small><b>0535 225 10 28</b></div></a>
-            <a href="mailto:duosdijitaldestek@gmail.com" class="c-item"><span>✉️</span><div><small>E-posta</small><b>duosdijitaldestek@gmail.com</b></div></a>
-            <div class="c-item"><span>📍</span><div><small>Konum</small><b>Türkiye · Uzaktan 7/24 Hizmet</b></div></div>
-          </div>
-          <div class="contact-socials">
-            <small class="cs-label">Sosyal medyadan doğrudan ulaşın</small>
-            <div class="cs-row">
-              <a href="https://www.instagram.com/duosdijital/?hl=tr" target="_blank" rel="noopener" class="cs-btn cs-ig" aria-label="Duos Dijital Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-                <span>Instagram</span>
-              </a>
-              <a href="https://www.tiktok.com/@duos.dijital" target="_blank" rel="noopener" class="cs-btn cs-tt" aria-label="Duos Dijital TikTok">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>
-                <span>TikTok</span>
-              </a>
-              <a href="https://www.linkedin.com/in/duosdijital" target="_blank" rel="noopener" class="cs-btn cs-li" aria-label="Duos Dijital LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-                <span>LinkedIn</span>
-              </a>
-            </div>
+          <div class="calc-r">
+            <small>Bugünkü aylık ciro</small>
+            <b class="big" id="cNow">72.000 TL</b>
+            <hr />
+            <small>Dördü de <span id="cPct">%20</span> iyileşirse</small>
+            <b class="big big-green" id="cNew">149.299 TL</b>
+            <span class="mult" id="cMult">2,07 kat</span>
+            <p class="note">Bu bir tahmin değil, çarpımın nasıl işlediğini gösteren basit bir hesap.</p>
+            <a href="#" class="btn btn-main btn-block" id="calcWa">Rakamlarımı konuşalım</a>
           </div>
         </div>
-        <form class="contact-form" id="contactForm">
-          <label>Adınız<input type="text" name="ad" required placeholder="Adınız Soyadınız" /></label>
-          <label>İşletmeniz<input type="text" name="isletme" placeholder="Tesis / işletme adı" /></label>
-          <label>Telefon veya e-posta<input type="text" name="iletisim" required placeholder="Size nasıl ulaşalım?" /></label>
-          <label>İlgilendiğiniz hizmet
+      </div>
+    </section>
+
+    <!-- SEKTÖRLER -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="head rv">
+          <h2>Kimlerle çalışıyoruz</h2>
+          <p>Sektör değişse de soru aynı: müşteri nereden geliyor, neden satın alıyor ya da almıyor.</p>
+        </div>
+        <ul class="sectors rv">
+          <li>Online eğitim ve koçluk</li>
+          <li>Klinik ve güzellik merkezleri</li>
+          <li>Otel, villa ve bungalov</li>
+          <li>Restoran ve yerel işletmeler</li>
+          <li>Emlak ve inşaat</li>
+          <li>E-ticaret</li>
+        </ul>
+        <p class="small-note rv">Sağlık alanında 2025 tanıtım kurallarına uygun olarak reklam yerine web sitesi, otomasyon ve bilgilendirici içerikle çalışıyoruz.</p>
+      </div>
+    </section>
+
+    <!-- ÇALIŞMA ŞEKLİ -->
+    <section id="paketler" class="sec sec-tint">
+      <div class="wrap">
+        <div class="head rv">
+          <h2>Çalışma şekli</h2>
+          <p>Fiyatı ön görüşmeden sonra, ihtiyacınıza göre yazılı olarak veriyoruz. Ne için ödediğinizi baştan bilirsiniz.</p>
+        </div>
+        <div class="plans">
+          <div class="plan rv">
+            <h3>Ön görüşme</h3>
+            <p class="price">Ücretsiz</p>
+            <ul><li>60 dakika birebir görüşme</li><li>Mevcut durumun değerlendirmesi</li><li>Yazılı yol haritası</li></ul>
+            <a href="#" class="btn btn-line btn-block" data-wa="Merhaba, ücretsiz ön görüşme istiyorum.">Görüşme iste</a>
+          </div>
+          <div class="plan plan-main rv">
+            <h3>Kurulum</h3>
+            <p class="price">Tek seferlik</p>
+            <ul><li>Reklam hesabı, piksel ve ölçüm</li><li>Haftalık rakam tablosu</li><li>İlk reklam ve içerik seti</li><li>Gerekirse site ve otomasyonlar</li></ul>
+            <a href="#iletisim" class="btn btn-main btn-block" data-paket="Kurulum">Teklif al</a>
+          </div>
+          <div class="plan rv">
+            <h3>Aylık yönetim</h3>
+            <p class="price">Aylık</p>
+            <ul><li>Reklam yönetimi ve haftalık test</li><li>İçerik, video ve sosyal medya</li><li>Haftalık rapor ve görüşme</li></ul>
+            <a href="#iletisim" class="btn btn-line btn-block" data-paket="Aylık yönetim">Teklif al</a>
+          </div>
+        </div>
+        <ul class="promise rv">
+          <li><b>Hesaplar sizin</b>Reklam hesabı, piksel, site ve alan adı sizin adınıza açılır.</li>
+          <li><b>Şifre istemeyiz</b>Yönetici olarak ekleniriz, istediğiniz an çıkarabilirsiniz.</li>
+          <li><b>Kazanç garantisi vermeyiz</b>Hedefleri yazılı koyar, her hafta rakamla gösteririz.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SSS -->
+    <section id="sss" class="sec">
+      <div class="wrap narrow">
+        <div class="head rv"><h2>Sık sorulan sorular</h2></div>
+        <div class="faq">
+          <details class="rv"><summary>Ön görüşme gerçekten ücretsiz mi?</summary><p>Evet. 60 dakika konuşuruz, sonunda yazılı yol haritasını alırsınız. Bizimle devam etmek zorunda değilsiniz.</p></details>
+          <details class="rv"><summary>Reklam bütçesi kimin hesabından çıkar?</summary><p>Sizin. Reklam hesabı, piksel ve işletme hesabı sizin adınıza açılır. Biz yönetici olarak ekleniriz, şifrenizi istemeyiz.</p></details>
+          <details class="rv"><summary>Ne kadar sürede sonuç alırım?</summary><p>İlk haftalarda ölçüm kurulur ve testler başlar. Neyin işe yaradığı genellikle ilk ay içinde netleşir. Kesin süre ve kazanç sözü vermiyoruz, ilerlemeyi her hafta rakamlarla paylaşıyoruz.</p></details>
+          <details class="rv"><summary>Hangi sektörlerle çalışıyorsunuz?</summary><p>Online eğitim, klinik ve güzellik, otel ve villa, restoran ve yerel işletmeler, emlak ve e-ticaret. Sağlık alanında reklam yerine site, otomasyon ve bilgilendirici içerikle çalışıyoruz.</p></details>
+          <details class="rv"><summary>Teknik bilgim yok, sorun olur mu?</summary><p>Olmaz. Her şeyi sade dille anlatıyoruz. Metin, kurgu ve reklam bizde. Sizden çoğu zaman yalnızca kısa videolar çekmeniz istenir.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="sec contact-sec">
+      <div class="wrap contact rv">
+        <div class="ct-l">
+          <h2>Bize ulaşın</h2>
+          <p>Formu doldurun ya da doğrudan yazın. Genellikle birkaç saat içinde, en geç 24 saatte dönüyoruz.</p>
+          <ul class="ct-list">
+            <li><span>WhatsApp</span><a href="https://wa.me/905352251028" target="_blank" rel="noopener">0535 225 10 28</a></li>
+            <li><span>Telefon</span><a href="tel:+905352251028">0535 225 10 28</a></li>
+            <li><span>E-posta</span><a href="mailto:duosdijitaldestek@gmail.com">duosdijitaldestek@gmail.com</a></li>
+            <li><span>Konum</span>Türkiye geneli, uzaktan hizmet</li>
+          </ul>
+          <div class="socials">
+            <a href="https://www.instagram.com/duosdijital/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@duos.dijital" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://www.linkedin.com/in/duosdijital" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <form class="form" id="form">
+          <label>Adınız<input type="text" name="ad" required autocomplete="name" /></label>
+          <label>İşletmeniz ve sektörü<input type="text" name="isletme" /></label>
+          <label>Telefon veya e-posta<input type="text" name="iletisim" required /></label>
+          <label>Konu
             <select name="hizmet" id="hizmetSel">
-              <option>7/24 Rezervasyon Asistanı</option>
-              <option>Web Sitesi</option>
-              <option>Tesis Pro (Site + Asistan)</option>
-              <option>İş Otomasyonu</option>
-              <option>SEO</option>
-              <option>Sosyal Medya Otomasyonu</option>
-              <option>Henüz emin değilim</option>
+              <option>Ücretsiz ön görüşme</option><option>Kurulum</option><option>Aylık yönetim</option><option>Meta reklam yönetimi</option><option>İçerik ve sosyal medya</option><option>Otomasyon</option><option>Web sitesi</option><option>Henüz emin değilim</option>
             </select>
           </label>
-          <label>Mesajınız<textarea name="mesaj" rows="3" placeholder="Kısaca işinizden ve ihtiyacınızdan bahsedin"></textarea></label>
-          <button type="submit" class="btn btn-primary btn-block magnetic">WhatsApp ile Gönder →</button>
-          <p class="form-note">Gönder'e basınca mesajınız hazır şekilde WhatsApp'ta açılır. Dilerseniz <a href="mailto:duosdijitaldestek@gmail.com">e-posta</a> ile de yazabilirsiniz.</p>
+          <label>Kısaca durumunuz<textarea name="mesaj" rows="3"></textarea></label>
+          <button type="submit" class="btn btn-main btn-block">WhatsApp ile gönder</button>
+          <p class="fnote">Mesajınız WhatsApp'ta hazır açılır. Bilgileriniz bu sitede saklanmaz.</p>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M37 26h17a27 27 0 0 1 0 54H37V26zm11 11v32h6a16 16 0 0 0 0-32h-6z" fill="#d2faff" fill-opacity=".6"/><path d="M19 20h17a27 27 0 0 1 0 54H19V20zm11 11v32h6a16 16 0 0 0 0-32h-6z" fill="#fff"/></svg></span> Duos<span class="grad">Dijital</span></a>
-      <p>© <span id="year"></span> Duos Dijital · <a href="tel:+905352251028">0535 225 10 28</a> · <a href="mailto:duosdijitaldestek@gmail.com">duosdijitaldestek@gmail.com</a></p>
-      <div class="socials">
-        <a href="https://wa.me/905352251028" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.instagram.com/duosdijital/?hl=tr" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@duos.dijital" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.linkedin.com/in/duosdijital" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span class="brand">
+        <svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="28" cy="12" r="9" /></svg>
+        Duos Dijital
+      </span>
+      <p>Meta reklam, içerik, sosyal medya ve otomasyon</p>
+      <p class="copy">© <span id="year"></span> Duos Dijital</p>
     </div>
   </footer>
 
-  <!-- Sabit WhatsApp -->
-  <div class="wa-bubble" id="waBubble">
-    <button class="wa-bubble-x" id="waBubbleX" aria-label="Kapat">×</button>
-    <b>Merhaba 👋</b>
-    <p>Tesisinize özel ücretsiz demo ister misiniz? Hemen yazın, birkaç saatte dönelim.</p>
-  </div>
-  <a href="https://wa.me/905352251028?text=Merhaba%2C%20web%20sitenizden%20yaz%C4%B1yorum." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp ile yaz">
+  <a href="#" class="float-wa" data-wa="Merhaba, web sitenizden yazıyorum." aria-label="WhatsApp ile yaz">
     <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
   </a>
 
-  <!-- Mobil alt çubuk -->
-  <div class="mobile-bar">
-    <a href="tel:+905352251028">📞 Ara</a>
-    <a href="https://wa.me/905352251028?text=Merhaba%2C%20web%20sitenizden%20yaz%C4%B1yorum." target="_blank" rel="noopener" class="mb-wa">💬 WhatsApp'tan Yaz</a>
-  </div>
-
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=30"></script>
 </body>
 </html>

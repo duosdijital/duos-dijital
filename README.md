@@ -1,9 +1,12 @@
 # Ajans Web Sitesi (Duos Dijital)
 
-Yapay zeka ile web sitesi, 7/24 rezervasyon asistanı, sohbet botu ve otomasyon hizmetlerini tanıtan modern tanıtım sitesi.
+Duos Dijital'in tanıtım sitesi (duosdijital.com). Konu: medya (Meta reklam, içerik ve video, sosyal medya yönetimi) ve otomasyon. Ana çağrı: ücretsiz 60 dakikalık
+ön görüşme, WhatsApp'ta hazır mesajla. "Şirket doktorluğu" adı ve doktor benzetmesi bilerek kullanılmıyor (kullanıcı isteği).
 
-- Dosyalar: `index.html`, `style.css`, `script.js`, `rezervasyon_asistani_demo.mp4`, `video_kapak.jpg`. Ek kurulum, anahtar ya da sunucu gerekmez.
-- Açmak için `index.html` dosyasına çift tıklamak yeterli.
-- İletişim formu ve tüm butonlar mesajı `0535 225 10 28` (`905352251028`) numaralı WhatsApp hattında hazır açar.
-- E-posta adresi: `duosdijitaldestek@gmail.com`.
-- Canlıya almak için klasör olduğu gibi Netlify, Vercel ya da GitHub Pages'e yüklenebilir.
+- Dosyalar: `index.html`, `style.css`, `script.js`, `og.jpg` (paylaşım görseli), `CNAME`. Kurulum, anahtar ya da sunucu gerekmez.
+- Tasarım (Aralık 2026, sade sürüm): açık zemin, koyu yeşil ve kum rengi, tek yazı tipi Figtree. Hareketler hafif ve kütüphanesiz (beliriş, rapor grafiği, süreç çizgisi, sayı sayma).
+- Etkileşimler: ciro hesabı sonucu WhatsApp mesajına eklenir; form da WhatsApp'ta açılır, veri saklanmaz.
+- `#paketler` adresi korunmalı: mesaj asistanı akışları bu adrese bağlanıyor.
+- Meta piksel henüz yok; kimlik numarası gelince `<head>` içindeki not satırına eklenecek.
+- Önceki sürümler: `_eski_surum/2026-11/` (otel odaklı, videolu), `_eski_surum/2026-12-zumrut/` (ilk zümrüt deneme), `_eski_surum/2026-12-monitor/` (koyu, çok hareketli deneme). Canlıya alırken `_eski_surum` klasörünü yükleme.
+- Telefon/WhatsApp: 0535 225 10 28 · E-posta: duosdijitaldestek@gmail.com
