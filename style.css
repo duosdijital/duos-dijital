@@ -44,9 +44,10 @@ h3{font-size:21px}
 .nav.scrolled{border-color:var(--line)}
 .nav-in{display:flex;align-items:center;gap:28px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;margin-right:auto}
-.brand svg{width:34px;height:22px;fill:none;stroke-width:3}
-.brand circle:first-child{stroke:var(--green)}
-.brand circle:last-child{stroke:var(--sand)}
+.brand svg{width:26px;height:26px}
+.brand path{fill-rule:evenodd}
+.brand .d1{fill:var(--green)}
+.brand .d2{fill:var(--sand)}
 .menu{display:flex;gap:24px;font-size:15px;font-weight:500}
 .menu a{color:var(--muted);transition:color .2s}
 .menu a:hover{color:var(--green)}
@@ -185,6 +186,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .foot{background:var(--ink);color:#C9D3CD;padding:40px 0}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:15px}
 .foot .brand{margin:0;color:#fff}
+.foot .brand .d1{fill:#fff}
 .copy{color:#8A9A92}
 .float-wa{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 10px 26px -8px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
 .float-wa svg{width:28px;height:28px}
